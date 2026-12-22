@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:30:02Z
+updated-at: 2026-12-22T21:30:05Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:48:17Z
@@ -75,6 +75,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-22 20:47 · Kinan** — decision (Kinan 2026-12-22): all 6 bug hunt findings of 8647810ee are fixed in this ticket (option 2). ZPCHYF DoD 2 and 3 and JA5EC1 DoD 2 move here and are superseded there. Why: the base has to work on Chromium 56 before the phases build on it. Fix each finding as its whole class, not only the quoted lines. Checking on the real Tizen 4 TV stays in JA5EC1.
 - **2026-12-22 21:19 · Kinan** — round 2 fix notes: (a) Chromium 56 harness: snapshot 433062 segfaults on Debian bookworm (system harfbuzz); it runs in a debian:stretch container under xvfb with docker --init, driven by raw CDP (no awaitPromise; key events only reach a focused page, a fresh unfocused window fires no focus events). (b) :focus-within is one PostCSS twin rule per source rule plus a data attribute, not hand-written fallbacks, so new CSS is covered. (c) diagnostics facts use fixed column counts per breakpoint (5/3/1); flexbox has no auto-fill. (d) Under no display:contents the Settings header cannot move above a connection alert. (e) Vite preview allows one instance per project, so tv-e2e cannot be sharded in one checkout; Playwright headless shell 1259 had to be installed.
 - **2026-12-22 21:19 · Kinan** — seen, not fixed (outside the 6 findings): ::placeholder needs Chromium 57, so input::placeholder colours in theme.css:790 and focus.css:33 are ignored on Tizen 4 (cosmetic). .episode-grid rules in legacy-layout.css and the 'episodes' VirtualCollection layout have no caller and no grid rule.
+- **2026-12-22 21:30 · Kinan** — tv-e2e apps/tv-e2e/src/tmdb-person.e2e.ts:545 (paged provider choices) fails 3/3 on the unchanged 8647810ee too: not from this change, needs its own look.
 
 ## Definition of Done
 
