@@ -19,7 +19,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:32Z
-updated-at: 2026-12-22T20:15:37Z
+updated-at: 2026-12-22T20:47:42Z
 updated-by: Kinan
 ---
 
@@ -48,7 +48,8 @@ Checks: `pnpm nx test tv`, tv-tests lint and typecheck, `node apps/tv/verify-bui
 ## Definition of Done
 
 - [ ] Playback time reaches only player controls and progress display, at most once per second; the app does not re-render on timeupdate
-- [ ] scrollIntoView and focus({preventScroll}) work on Chromium 56 through legacy-polyfills.ts, with tests
+- [-] scrollIntoView and focus({preventScroll}) work on Chromium 56 through legacy-polyfills.ts, with tests
+  proof: moved to REJMQP (decision Kinan 2026-12-22)
 - [ ] VirtualCollection counts its columns correctly without CSS grid
 - [ ] Work items 4, 5 and 7 of the ticket are done, or noted as already solved upstream
 - [ ] Stalker categories are kept in memory for the session; Xtream category requests are unchanged (decision Kinan 2026-12-22)
