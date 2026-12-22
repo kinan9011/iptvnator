@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T20:49:37Z
+updated-at: 2026-12-22T20:49:39Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:48:17Z
@@ -35,7 +35,7 @@ back-count: 1
 
 ## Steps (from Kanzo iptvnator#211)
 
-- [ ] Reproduce findings 1-6 in Chromium 56.0.2924 against the built bundle and mock servers
+- [~] Reproduce findings 1-6 in Chromium 56.0.2924 against the built bundle and mock servers
 - [ ] Measure lists without grid and without :focus-within selector (virtual-collection)
 - [ ] Replace Element.scrollTo with scrollTop; shim scrollIntoView options and focus preventScroll in legacy-polyfills
 - [ ] :focus-within: build-time twin rules plus attribute shim
