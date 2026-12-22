@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:30:19Z
+updated-at: 2026-12-22T21:41:42Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T21:30:19Z
@@ -76,6 +76,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-22 21:19 · Kinan** — round 2 fix notes: (a) Chromium 56 harness: snapshot 433062 segfaults on Debian bookworm (system harfbuzz); it runs in a debian:stretch container under xvfb with docker --init, driven by raw CDP (no awaitPromise; key events only reach a focused page, a fresh unfocused window fires no focus events). (b) :focus-within is one PostCSS twin rule per source rule plus a data attribute, not hand-written fallbacks, so new CSS is covered. (c) diagnostics facts use fixed column counts per breakpoint (5/3/1); flexbox has no auto-fill. (d) Under no display:contents the Settings header cannot move above a connection alert. (e) Vite preview allows one instance per project, so tv-e2e cannot be sharded in one checkout; Playwright headless shell 1259 had to be installed.
 - **2026-12-22 21:19 · Kinan** — seen, not fixed (outside the 6 findings): ::placeholder needs Chromium 57, so input::placeholder colours in theme.css:790 and focus.css:33 are ignored on Tizen 4 (cosmetic). .episode-grid rules in legacy-layout.css and the 'episodes' VirtualCollection layout have no caller and no grid rule.
 - **2026-12-22 21:30 · Kinan** — tv-e2e apps/tv-e2e/src/tmdb-person.e2e.ts:545 (paged provider choices) fails 3/3 on the unchanged 8647810ee too: not from this change, needs its own look.
+- **2026-12-22 21:41 · Kinan** — bughunt: change: libs/tv/ui/src/virtual-collection.tsx:97,122 - class: engines with CSS grid but without the rowGap property (Chromium 57-65); style.rowGap is undefined there, so the row gap counts as 0 for posters and stations; the no-grid branch only covers engines without grid. Example: Chromium 63 (Tizen 5.0): grid-row-gap is 40px, but the poster row step is measured as 423px instead of 463px, so the spacer above 10 rows is 4227px instead of about 4630px. Seen effect is small: scroll anchoring keeps the cards still, but scrollTop loses 40px per row (60 steps of 100px end at 5600, not 6000). No blank area or wrong card seen, so not a blocker. change because config.xml required_version went from 5.5 to 4.0, which lets Tizen 5.0 in; the base doc called it below the minimum. ran: HEAD bundle in Chromium 63.0.3239 (snapshot 508571) at 1920x1080 against the mock servers; stations layout read only
 
 ## Definition of Done
 
