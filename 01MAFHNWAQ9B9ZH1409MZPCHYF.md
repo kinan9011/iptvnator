@@ -19,7 +19,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:32Z
-updated-at: 2026-12-22T20:15:32Z
+updated-at: 2026-12-22T20:15:35Z
 updated-by: Kinan
 ---
 
@@ -44,3 +44,11 @@ updated-by: Kinan
 Deferred and reported only: splitting storage and stripping `raw`, image resizing, backend paging for Home, virtualising the picker, opaque panels over video.
 
 Checks: `pnpm nx test tv`, tv-tests lint and typecheck, `node apps/tv/verify-build.mjs`.
+
+## Definition of Done
+
+- [ ] Playback time reaches only player controls and progress display, at most once per second; the app does not re-render on timeupdate
+- [ ] scrollIntoView and focus({preventScroll}) work on Chromium 56 through legacy-polyfills.ts, with tests
+- [ ] VirtualCollection counts its columns correctly without CSS grid
+- [ ] Work items 4, 5 and 7 of the ticket are done, or noted as already solved upstream
+- [ ] Stalker categories are kept in memory for the session; Xtream category requests are unchanged (decision Kinan 2026-12-22)
