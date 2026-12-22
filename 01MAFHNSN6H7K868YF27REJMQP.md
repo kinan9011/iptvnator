@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T22:05:35.001Z
+updated-at: 2026-12-22T22:30:21Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T22:05:33Z
@@ -31,6 +31,44 @@ round: 2
 back-from: human
 back-by: person
 back-count: 1
+review-summary: |-
+  The TV app now also builds for Samsung Tizen 4.0 (2018, Chromium 56). Until now the package refused anything older than Tizen 5.5, and the code used browser features that engine does not have.
+  What shipped: (1) The build lowers the code to Chromium 56, and the build check rejects newer methods. (2) Small stand-ins fill missing browser features at start: cancelling a request, scrolling an item into view, focusing without scrolling, Unicode text patterns, time parts. Each one tests for its feature first and does nothing on newer TVs. (3) Every ':focus-within' style gets a copy that works through an attribute, so menu labels and focus highlights show on old sets. (4) legacy-layout.css rebuilds each grid layout without CSS grid. (5) Long lists measure columns and row height without CSS grid, so they load more while scrolling and leave no blank area. (6) If startup fails, the reason is shown instead of a black screen.
+  Also in the diff: .claude/settings.json hooks, a .gitignore line and CLAUDE.md, as the ticket asks.
+review-gaps: |-
+  blocker: DoD 1 - the pushed branch does not hold the Tizen 4 work: origin/feat/tv-tizen-4-support is at 8647810ee, while 6d6bf51ad and 3a2d0e777 (all fixes for DoD 3-8) exist only locally. The proof "HEAD equals origin" is no longer true. Fix: push after the fix-now commit and renew the proof
+  note: edge: fix-now: apps/tv/src/legacy-layout.css:99-108 - the "flex gap fallback" block replaces a gap that no source rule has; theme.css:1506, 1535 and 1539 already set these margins, so they add up on Chromium 56 only. Measured 56 against current: backend status dot to text 24px instead of 12px, backend results 24px instead of 12px, phone pairing 32px instead of 28px. Fix: delete the three rules
+  note: edge: fix-now: apps/tv/src/legacy-layout.css:153 - at 900px and below every 5th diagnostics fact keeps the right margin of the 1400px block (:nth-child(5n) is more specific than > *); measured 768px instead of 800px. Fix: add .diagnostics-facts > :nth-child(5n) to the margin-right: 0 rule at line 157
+  note: edge: apps/tv/focus-within-css.ts:15 - a future rule that only negates, such as .card:not(:focus-within), would get a copy that always matches on newer TVs, because the attribute is never set there. No rule does this today (all 14 selectors also need a focused ancestor or element). Fix: let build-check.mjs refuse such a rule
+  note: limit: aborting a request on Chromium 56 ends the wait, not the network transfer itself; legacy-fetch.ts says so
+  note: limit: not checked on a real Tizen 4 or 5 TV, and no video playback; desktop Chromium 56 stood in. The device check belongs to JA5EC1
+  note: limit: docs/architecture/tv-application.md:70 still says ES2018 for the build check, which is now ES2017
+  note: elsewhere: apps/tv-e2e/src/tmdb-person.e2e.ts:545 fails the same way on cb9293dd8, before this ticket - new ticket
+  note: elsewhere: libs/tv/ui/src/virtual-collection.tsx:75 - Back from an item deep in a poster list leaves the focused card above the screen; found by the hunt, which measured the same on cb9293dd8; not repeated here - new ticket
+review-verdict: "send-back: DoD 1 - the pushed branch is missing 6d6bf51ad and 3a2d0e777, so it lacks every Chromium 56 fix; the code itself has no blocker, two small spacing edges to close in the same round"
+review-round: 2
+review-check: |-
+  1. Open a terminal and run: cd /home/rukawa/projects/iptvnator
+  2. Run: git fetch origin && git status -sb | head -1   You should see 'feat/tv-tizen-4-support...origin/feat/tv-tizen-4-support' WITHOUT 'ahead'. Today it says 'ahead 2'; that is the blocker.
+  3. Use Node 24, then run: pnpm nx run-many -t test,lint,typecheck,verify-build -p tv   It should end with '6 tasks: 6 succeeded'.
+  4. In a second terminal, same folder, run: XTREAM_MOCK_PORT=3211 TSX_TSCONFIG_PATH=tsconfig.base.json node --import tsx apps/xtream-mock-server/src/main.ts   Leave it running.
+  5. In the first terminal run: pnpm nx run tv:serve   Open http://127.0.0.1:4310 in Chrome.
+  6. Go to Sources, choose XTREAM. Name: test. Provider URL: http://127.0.0.1:3211. Username and password: large. Leave the backend address empty. Press Save and connect.
+  7. Open Movies and scroll down for a while. More posters keep loading. Scroll back to the top: the first poster is there, with no blank area.
+  8. Change 'Sort by' to Title. The list jumps to the top and no 'not saved' message appears.
+  9. Press the left arrow key until the side menu has focus. The menu names appear beside the icons.
+  10. Stop both terminals with Ctrl+C.
+  Steps 5-9 show that a normal browser still works. They do NOT prove Tizen 4: that needs a 2018 Samsung TV (ticket JA5EC1). In desktop Chromium 56 the reviewer ran Movies and Live scrolling at three sizes, 25 steps down, menu names, scrolling, and a stopped request; all passed.
+review-verdict-gaps: |-
+  blocker: DoD 1 - the pushed branch does not hold the Tizen 4 work: origin/feat/tv-tizen-4-support is at 8647810ee, while 6d6bf51ad and 3a2d0e777 (all fixes for DoD 3-8) exist only locally. The proof "HEAD equals origin" is no longer true. Fix: push after the fix-now commit and renew the proof
+  note: edge: fix-now: apps/tv/src/legacy-layout.css:99-108 - the "flex gap fallback" block replaces a gap that no source rule has; theme.css:1506, 1535 and 1539 already set these margins, so they add up on Chromium 56 only. Measured 56 against current: backend status dot to text 24px instead of 12px, backend results 24px instead of 12px, phone pairing 32px instead of 28px. Fix: delete the three rules
+  note: edge: fix-now: apps/tv/src/legacy-layout.css:153 - at 900px and below every 5th diagnostics fact keeps the right margin of the 1400px block (:nth-child(5n) is more specific than > *); measured 768px instead of 800px. Fix: add .diagnostics-facts > :nth-child(5n) to the margin-right: 0 rule at line 157
+  note: edge: apps/tv/focus-within-css.ts:15 - a future rule that only negates, such as .card:not(:focus-within), would get a copy that always matches on newer TVs, because the attribute is never set there. No rule does this today (all 14 selectors also need a focused ancestor or element). Fix: let build-check.mjs refuse such a rule
+  note: limit: aborting a request on Chromium 56 ends the wait, not the network transfer itself; legacy-fetch.ts says so
+  note: limit: not checked on a real Tizen 4 or 5 TV, and no video playback; desktop Chromium 56 stood in. The device check belongs to JA5EC1
+  note: limit: docs/architecture/tv-application.md:70 still says ES2018 for the build check, which is now ES2017
+  note: elsewhere: apps/tv-e2e/src/tmdb-person.e2e.ts:545 fails the same way on cb9293dd8, before this ticket - new ticket
+  note: elsewhere: libs/tv/ui/src/virtual-collection.tsx:75 - Back from an item deep in a poster list leaves the focused card above the screen; found by the hunt, which measured the same on cb9293dd8; not repeated here - new ticket
 ---
 
 ## Steps (from Kanzo iptvnator#211)
