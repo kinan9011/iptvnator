@@ -1,0 +1,49 @@
+---
+id: 01MAFHP0MTYBSHGST8Q19NY11T
+title: "Phase 3: remote navigation - focus ring, wraparound, sidebar return, colour keys"
+status: todo
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "The TV app is easy to drive with a remote: visible focus, wraparound lists, smart sidebar return and colour-key shortcuts."
+context: |-
+  Remote navigation in the TV app: focus is hard to see, lists do not wrap, lost focus falls back to Home, colour keys do nothing.
+  Copied from Kanzo iptvnator#214 (created 2026-11-14). Plan file linked from Kanzo #211 (/home/kinan/.claude/plans/the-app-now-works-cozy-cherny.md) is not on this machine as of 2026-12-22; this ticket holds the full task text.
+definition-of-done: "Focus ring scales with the UI, and aria-pressed looks different from focus"
+tags:
+  - tv
+  - tizen
+  - navigation
+  - ui
+blocked-by:
+  - 01MAFHNYEKP8N4ZM6VWG25VGJE
+related: []
+commits: []
+created-at: 2026-12-22T18:54:37Z
+updated-at: 2026-12-22T18:54:37.001Z
+updated-by: Kinan
+---
+
+## Work (from Kanzo iptvnator#214)
+
+1. **Focus visibility** (`apps/tv/src/theme.css:55-69`):
+   - Focus ring: `calc(4px * scale)` outline plus an accent background tint.
+   - `aria-pressed` gets a different cue from focus.
+   - Keep the rail padding (`theme.css:394-399`) in step with the ring.
+   - Follow the iptvnator UI and theme skills.
+2. **Wraparound:**
+   - horizontal rows (`libs/tv/ui/src/focus.ts:112-122`)
+   - sidebar nav
+   - settings lists (`settings-navigation.ts:150-162`)
+   - the picker (`select.tsx:113-126`)
+   - Not catalog grids, because Down at the end loads more.
+3. **Smart sidebar return** (`focus.ts`):
+   - Left into `aside` focuses the current page's `nav:<view>` item.
+   - Lost focus falls back to the first focusable in `main` or the open modal, not to Home (`focus.ts:57,137-140`).
+4. **Colour keys:**
+   - Register `ColorF0Red` through `ColorF3Blue` in `libs/tv/ui/src/platform.ts:44-55`, and map key codes 403–406 in `libs/tv/util/src/platform.ts`.
+   - Red → Search, Green → Favorites, Yellow → Guide (Live if the EPG is off), Blue → Settings.
+   - Ignore the keys while a text field or dialog is active.
+   - Document the mapping in About and in `docs/development/tv-tizen-validation.md:37`.
+
+Also: update `docs/architecture/tv-application.md` and add the release note `.changes/tv-scale-remote-nav.md`.
