@@ -19,13 +19,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:30:00Z
+updated-at: 2026-12-22T21:30:02Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:48:17Z
-outcome-what: Committed the Samsung Tizen 4.0 (Chromium 56) support as 753fd0a4c (21 files) plus 8647810ee (build floor in apps/tv/PRODUCT.md) on feat/tv-tizen-4-support and pushed it to origin. The jaira block moved to the untracked CLAUDE.local.md.
-outcome-why: "The Tizen 4 work sat uncommitted on master, and JA5EC1 and the three phases build on it."
-outcome-resolves: "DoD 1: origin/feat/tv-tizen-4-support is at 8647810ee, same as local HEAD, and 753fd0a4c includes .claude/settings.json, .gitignore and CLAUDE.md. DoD 2: working tree clean, no jaira text in AGENTS.md or CLAUDE.md, CLAUDE.local.md excluded via .git/info/exclude. Checked on HEAD with Node 24.22.1: tv test, lint, typecheck, verify-build pass (no cache); agents:validate passes. This lane changed no code, so it did not audit concurrency, error paths, unusual input or permissions; that is left to the bug hunt. Not tested on a Tizen 4 TV or a Chromium 56 browser."
+outcome-what: "Round 1: committed Tizen 4.0 (Chromium 56) support (753fd0a4c, 8647810ee) and pushed it. Round 2: fixed all 6 bug hunt findings in 6d6bf51ad (not pushed): list measurement without grid or :focus-within; no Element.scrollTo; shims for scrollIntoView options, focus preventScroll and :focus-within; no-grid layout fallbacks matching the grid; abort ends body reads. Added build-check bans, regression tests, docs and .changes/tv-tizen-4.md."
+outcome-why: "The Tizen 4 work is the base for JA5EC1 and the three phases; in real Chromium 56 lists did not window or page, settings reported false save errors, and focus, layout and timeouts misbehaved, while every existing check passed."
+outcome-resolves: "DoD 1-2 as in round 1 (the pushed branch does not yet hold 6d6bf51ad). DoD 3-8: see proofs; each reproduced before and verified after in Chromium 56.0.2924 against the mock servers. TV test/lint/typecheck/verify-build pass uncached; tv-e2e 295 passed, 1 skipped, 1 failed (tmdb-person.e2e.ts:545, fails the same on 8647810ee). Checked: error paths (abort before headers, after headers, after body; failed reads remove listeners), unusual input (short and empty lists, nested and fixed scrollers, several widths), concurrency (parallel fetches keep their own listeners); permissions: no new trust of outside data. Not checked: real Tizen 4 TV, video playback, Stalker/M3U in Chromium 56."
 question: ""
 round: 2
 back-from: human
