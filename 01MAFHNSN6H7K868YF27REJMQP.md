@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T20:15:58Z
+updated-at: 2026-12-22T20:16:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-3097820
 claimed-at: 2026-12-22T19:01:52Z
@@ -42,4 +42,5 @@ claimed-at: 2026-12-22T19:01:52Z
 
 - [x] feat/tv-tizen-4-support is pushed and holds the Tizen 4 work, including .claude/settings.json, .gitignore and CLAUDE.md
   proof: commits 753fd0a4c and 8647810ee, HEAD equals origin/feat/tv-tizen-4-support
-- [ ] The jaira block is in the untracked CLAUDE.local.md; AGENTS.md and CLAUDE.md have no uncommitted change (decision Kinan 2026-12-22)
+- [x] The jaira block is in the untracked CLAUDE.local.md; AGENTS.md and CLAUDE.md have no uncommitted change (decision Kinan 2026-12-22)
+  proof: git status clean; block in CLAUDE.local.md, excluded in .git/info/exclude
