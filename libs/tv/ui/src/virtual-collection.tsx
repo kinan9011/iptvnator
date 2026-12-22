@@ -7,6 +7,46 @@ const itemIndex = (element: HTMLElement) =>
     element.dataset.virtualIndex ??
     element.closest<HTMLElement>('[data-episode-index]')?.dataset.episodeIndex;
 
+/** Column count and row step of the rendered cells. */
+function measureCells(
+    grid: HTMLElement,
+    cells: HTMLElement[],
+    first: HTMLElement,
+    layout: string
+) {
+    const style = getComputedStyle(grid);
+    let columns = 1;
+    // `rowGap` is 66; Chromium 57-65 name it `gridRowGap`.
+    let rowGap = style.rowGap ?? style.gridRowGap;
+    if (layout !== 'channels') {
+        if (style.gridTemplateColumns !== undefined)
+            columns = style.gridTemplateColumns
+                .split(' ')
+                .filter(Boolean).length;
+        else {
+            // No CSS grid (Chromium 56): `legacy-layout.css` wraps a flex row
+            // and spaces it with margins.
+            const margins = getComputedStyle(cells[0]);
+            const columnGap = parseFloat(margins.marginRight) || 0;
+            const width =
+                grid.clientWidth -
+                (parseFloat(style.paddingLeft) || 0) -
+                (parseFloat(style.paddingRight) || 0);
+            columns = Math.max(
+                1,
+                Math.round(
+                    (width + columnGap) / (cells[0].offsetWidth + columnGap)
+                )
+            );
+            rowGap = margins.marginBottom;
+        }
+    }
+    const gap = parseFloat(rowGap) || (layout === 'channels' ? 9 : 0);
+    const track = layout === 'episodes' ? parseFloat(style.gridAutoRows) : NaN;
+    const height = track > 0 ? track : first.getBoundingClientRect().height;
+    return { columns, step: height + gap };
+}
+
 /** Window the DOM while retaining loaded data and stable scroll coordinates. */
 export function VirtualCollection<T extends { id: string }>({
     items,
@@ -92,40 +132,12 @@ export function VirtualCollection<T extends { id: string }>({
                 cells.find((cell) => !cell.contains(document.activeElement)) ??
                 cells[0];
             if (!first || !element.offsetWidth || !root.clientHeight) return;
-            const style = getComputedStyle(grid.current!);
-            let columns = 1;
-            // `rowGap` is 66; Chromium 57-65 name it `gridRowGap`.
-            let rowGap = style.rowGap ?? style.gridRowGap;
-            if (layout !== 'channels') {
-                if (style.gridTemplateColumns !== undefined)
-                    columns = style.gridTemplateColumns
-                        .split(' ')
-                        .filter(Boolean).length;
-                else {
-                    // No CSS grid (Chromium 56): `legacy-layout.css` wraps a
-                    // flex row and spaces it with margins.
-                    const margins = getComputedStyle(cells[0]);
-                    const columnGap = parseFloat(margins.marginRight) || 0;
-                    const width =
-                        grid.current!.clientWidth -
-                        (parseFloat(style.paddingLeft) || 0) -
-                        (parseFloat(style.paddingRight) || 0);
-                    columns = Math.max(
-                        1,
-                        Math.round(
-                            (width + columnGap) /
-                                (cells[0].offsetWidth + columnGap)
-                        )
-                    );
-                    rowGap = margins.marginBottom;
-                }
-            }
-            const gap = parseFloat(rowGap) || (layout === 'channels' ? 9 : 0);
-            const track =
-                layout === 'episodes' ? parseFloat(style.gridAutoRows) : NaN;
-            const step =
-                (track > 0 ? track : first.getBoundingClientRect().height) +
-                gap;
+            const { columns, step } = measureCells(
+                grid.current!,
+                cells,
+                first,
+                layout
+            );
             if (restoreChannel) {
                 const index = current.items.findIndex(
                     (item) => item.id === restoreKey

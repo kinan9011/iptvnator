@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { strict as assert } from 'node:assert';
-import { TV_UNICODE_PROPERTIES } from './unicode-classes.ts';
+import { unicodeClasses } from './unicode-classes.ts';
 
 const require = createRequire(import.meta.url);
 const parser = createRequire(require.resolve('eslint'))('espree');
@@ -59,7 +59,7 @@ export function verifyTvBundle(base) {
     // Chromium 56 rejects \p{…}: every property must be expanded at runtime.
     for (const [, name] of code.matchAll(/\\{1,2}[pP]\{([^}]+)\}/g))
         assert.ok(
-            TV_UNICODE_PROPERTIES.includes(name),
+            name in unicodeClasses(),
             'Unicode property \\p{' +
                 name +
                 '} is not supported by the TV legacy shim'

@@ -4,7 +4,7 @@
  * them into plain ranges. A new property in shared code fails `verify-build`
  * until it is listed here.
  */
-export const TV_UNICODE_PROPERTIES = ['L', 'Ll', 'N', 'M'];
+const TV_UNICODE_PROPERTIES = ['L', 'Ll', 'N', 'M'];
 
 const hex = (code: number) =>
     code <= 0xffff
