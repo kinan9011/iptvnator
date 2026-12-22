@@ -20,9 +20,10 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:37Z
-updated-at: 2026-12-22T20:15:56Z
+updated-at: 2026-12-22T20:16:06Z
 updated-by: Kinan
 definition_of_done: All items in the definition-of-done checklist are met; there is no focus ring
+dod: All checklist items are met; there is no focus ring
 ---
 
 ## Work (from Kanzo iptvnator#214)
