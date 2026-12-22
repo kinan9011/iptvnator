@@ -19,7 +19,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T19:04:41Z
-updated-at: 2026-12-22T20:47:49Z
+updated-at: 2026-12-22T20:47:52Z
 updated-by: Kinan
 ---
 
@@ -43,3 +43,4 @@ updated-by: Kinan
 
 ## Progress
 - **2026-12-22 20:15 · Kinan** — decision (Kinan 2026-12-22): this ticket runs directly after Step 0 and before Phase 1. Kinan has a Tizen 4 TV and checks the screens there once per ticket; the agent prepares fixes, package and checklist. Found while reading the code: display: grid is used at about.css:16, programme-guide.css:43, settings.css:120, theme.css:600, 716 and 989, up-next.css:63. No flex gap is used any more. legacy-layout.css still sizes .live-layout as two columns (38%), but upstream made Live three columns.
+- **2026-12-22 20:47 · Kinan** — decision (Kinan 2026-12-22): the grid fallbacks in legacy-layout.css are fixed in REJMQP. This ticket keeps the check of every redesigned screen, the checklist for the Tizen 4 TV, and fixes for whatever that check still finds.
