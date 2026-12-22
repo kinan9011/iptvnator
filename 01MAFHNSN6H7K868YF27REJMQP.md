@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:19:32Z
+updated-at: 2026-12-22T21:19:34Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:48:17Z
@@ -40,7 +40,7 @@ back-count: 1
 - [x] Replace Element.scrollTo with scrollTop; shim scrollIntoView options and focus preventScroll in legacy-polyfills
 - [x] :focus-within: build-time twin rules plus attribute shim
 - [x] Make legacy-layout.css match every grid and display:contents rule
-- [ ] Abort/timeout ends the body read in the fetch shim
+- [x] Abort/timeout ends the body read in the fetch shim
 - [ ] Static checks in build-check.mjs, regression tests, docs and .changes note
 - [ ] Verify in Chromium 56, run all checks, commit
 
