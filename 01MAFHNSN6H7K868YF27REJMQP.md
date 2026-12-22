@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T20:45:51Z
+updated-at: 2026-12-22T20:47:36Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:36:32Z
@@ -59,6 +59,7 @@ Owned by nobody: ':not(:focus-within)' in virtual-collection.tsx:87, Element.scr
 3. Fix nothing here. Accept the branch as it is and add the unowned findings to ZPCHYF and JA5EC1. Fastest, but the base has broken lists on Tizen 4 until then.
 Next step after the answer: options 1 and 2 go back to in-progress, then a new hunt, then review. Option 3 goes to review.
 - **2026-12-22 20:45 · Kinan** — report: outcome recorded, no code changed; bug hunt on 8647810ee found 6 change findings, 2 blockers | human, context unknown | open: a person decides where the findings are fixed; model review has not run
+- **2026-12-22 20:47 · Kinan** — decision (Kinan 2026-12-22): all 6 bug hunt findings of 8647810ee are fixed in this ticket (option 2). ZPCHYF DoD 2 and 3 and JA5EC1 DoD 2 move here and are superseded there. Why: the base has to work on Chromium 56 before the phases build on it. Fix each finding as its whole class, not only the quoted lines. Checking on the real Tizen 4 TV stays in JA5EC1.
 
 ## Definition of Done
 
