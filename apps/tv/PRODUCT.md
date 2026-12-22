@@ -48,7 +48,7 @@ runtime, navigation and local viewing state.
 
 - Use the TV's native video adapter. The TV runtime excludes Angular, NgRx, RxJS,
   Electron and Node; desktop player integrations are not available here.
-- Preserve Chromium 68 compatibility and packaged `file://` startup behavior.
+- Preserve Chromium 56 (Tizen 4.0) and LG Chromium 68 compatibility and packaged `file://` startup behavior.
 - Backend selection and optional shared server sources are explicit user choices.
   Favorites can opt into the server’s Default profile independently of source sync.
   Local favorites are retained; viewing history and resume positions stay local.
