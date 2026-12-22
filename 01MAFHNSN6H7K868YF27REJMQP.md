@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T19:04:38Z
+updated-at: 2026-12-22T19:06:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-3097820
 claimed-at: 2026-12-22T19:01:52Z
@@ -35,3 +35,4 @@ claimed-at: 2026-12-22T19:01:52Z
 ## Progress
 
 - **2026-12-22 19:04 · Kinan** — 2026-12-22: master synced to 4gray cb9293dd8 and pushed; branch rebased, TV test/lint/typecheck/verify-build pass on Node 24. Branch NOT pushed: agents:validate fails because the jaira block makes AGENTS.md (338 lines, max 200) and CLAUDE.md (195, max 30) too long. Local tag backup/tizen4-pre-sync holds the pre-rebase commit.
+- **2026-12-22 19:06 · Kinan** — 2026-12-22: feat/tv-tizen-4-support pushed. jaira block left out of the commit (agents:validate line limits); it stays as an uncommitted edit in AGENTS.md and CLAUDE.md.
