@@ -21,7 +21,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:34Z
-updated-at: 2026-12-22T20:15:14Z
+updated-at: 2026-12-22T20:15:39Z
 updated-by: Kinan
 ---
 
@@ -44,3 +44,9 @@ updated-by: Kinan
    - optional: phone setup form
 
 E2E: at 1920 and 1280, 130% scales the sidebar about 1.3×, the player size stays the same, and the preview frame still lines up with its placeholder.
+
+## Definition of Done
+
+- [ ] uiScale (default 1) is stored, clamped to [1, 1.15, 1.3, 1.5] and selectable in Appearance settings
+- [ ] A build step converts px values to calc(Npx * var(--tv-scale, 1)); the CSS source files are not rewritten (decision Kinan 2026-12-22)
+- [ ] The player keeps its size at every scale, and the preview frame lines up with its placeholder (E2E at 1920 and 1280)
