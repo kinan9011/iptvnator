@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:29:53Z
+updated-at: 2026-12-22T21:29:55Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:48:17Z
@@ -90,5 +90,6 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
   proof: apps/tv/src/legacy-dom.ts; tests apps/tv/legacy-dom.test.mjs. RUN: Chromium 56 nearest keeps a visible target (scrollTop 800 stays), preventScroll stays 0, arrow keys no longer jump to the top edge; shim compared with native scrollIntoView in modern Chromium on 4000 random nested scrollers, 0 differences
 - [x] Every :focus-within style has a working fallback on Chromium 56: side rail labels show on remote focus, focused checkbox rows are highlighted, unfocused cards are dimmed (hunt finding 4, decision Kinan 2026-12-22)
   proof: apps/tv/focus-within-css.ts, legacy-dom.ts installFocusWithin, build-check.mjs twin check. RUN in Chromium 56: rail labels opacity 1 on remote focus, focused checkbox row has the plate, unfocused cards 0.5, attribute cleared when the focused element is removed
-- [ ] Every 'display: grid' rule in apps/tv/src has a matching fallback in legacy-layout.css, including Live, settings, diagnostics facts and the Up next placeholder (hunt finding 5, from JA5EC1, decision Kinan 2026-12-22)
+- [x] Every 'display: grid' rule in apps/tv/src has a matching fallback in legacy-layout.css, including Live, settings, diagnostics facts and the Up next placeholder (hunt finding 5, from JA5EC1, decision Kinan 2026-12-22)
+  proof: apps/tv/src/legacy-layout.css; selector coverage test in apps/tv/legacy-dom.test.mjs. RUN: rects compared Chromium 56 vs modern at 1920, 1280, 900: column widths and positions match, heights differ by text line height only. Movies, Live, Settings, Diagnostics on real pages; station grid, programme guide, About, Up next placeholder as injected markup, not the real screens
 - [ ] An abort or timeout after the response headers ends the body read on Chromium 56, with a test (hunt finding 6, decision Kinan 2026-12-22)
