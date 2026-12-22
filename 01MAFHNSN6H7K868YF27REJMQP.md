@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:41:44Z
+updated-at: 2026-12-22T21:41:46Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T21:30:19Z
@@ -78,6 +78,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-22 21:30 · Kinan** — tv-e2e apps/tv-e2e/src/tmdb-person.e2e.ts:545 (paged provider choices) fails 3/3 on the unchanged 8647810ee too: not from this change, needs its own look.
 - **2026-12-22 21:41 · Kinan** — bughunt: change: libs/tv/ui/src/virtual-collection.tsx:97,122 - class: engines with CSS grid but without the rowGap property (Chromium 57-65); style.rowGap is undefined there, so the row gap counts as 0 for posters and stations; the no-grid branch only covers engines without grid. Example: Chromium 63 (Tizen 5.0): grid-row-gap is 40px, but the poster row step is measured as 423px instead of 463px, so the spacer above 10 rows is 4227px instead of about 4630px. Seen effect is small: scroll anchoring keeps the cards still, but scrollTop loses 40px per row (60 steps of 100px end at 5600, not 6000). No blank area or wrong card seen, so not a blocker. change because config.xml required_version went from 5.5 to 4.0, which lets Tizen 5.0 in; the base doc called it below the minimum. ran: HEAD bundle in Chromium 63.0.3239 (snapshot 508571) at 1920x1080 against the mock servers; stations layout read only
 - **2026-12-22 21:41 · Kinan** — bughunt: pre-existing: libs/tv/ui/src/virtual-collection.tsx:51 and :75 - class: Back to a poster list from an item deep in it; restoreScroll is applied while the spacer still uses the guessed 430px row step, then the measured step (about 460px) enlarges the spacer and the scroll position moves with it (scroll anchoring as the cause is read, not isolated). The focused card ends up above the screen, further the deeper the item. Examples (1920x1080, open item, Back): item 300 goes from y=310 to y=-1418 in current Chromium and from y=292 to y=-1292 in Chromium 56; item 180 to -698 and -632; item 120 is fine in Chromium 56 but -338 in current Chromium. It stays there; same numbers in both Chromium 56 runs. pre-existing: a build of cb9293dd8 (before the ticket) gives identical numbers in current Chromium; blame: 7be2393c07, 2026-10-25, for the restore line. ran: ArrowDown to the item, click, Escape, on both builds against the mock servers
+- **2026-12-22 21:41 · Kinan** — hunt report: 2 findings, both notes on REJMQP: 1 change (not a blocker), 1 pre-existing | read whole: the 10 files new to the list; read as a diff since 8647810ee: build-check.mjs, legacy-compat.test.mjs, legacy-layout.css, legacy-polyfills.ts, vite.config.ts, tv-application.md; the other 16 files did not change | ran at HEAD on Node 26 (repo wants 22/24): TV build and test uncached, lint, typecheck, verify-build and release:notes:validate pass; tv-e2e not run again | not checked: a real Tizen 4 or 5 TV, video playback, Stalker and M3U sources, stations list in Chromium 63, layout fallbacks at 1280px and 900px (read only). Frame slip: the hunter saw the full ticket text once, before the hunt rules had loaded, and reused the test scripts left in scratch by the earlier rounds
 
 ## Definition of Done
 
