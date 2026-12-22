@@ -67,7 +67,7 @@ The LG Vite configuration, public manifest and `package` target stay unchanged.
 `tv:verify-build` stages `dist/tv-tizen-input` from the same `dist/apps/tv`:
 only the Tizen input receives `apps/tv/tizen/config.xml`, with the LG manifest
 removed and the shared icon/version retained. Both inputs pass the same classic
-script, ES2018 and unsupported-builtin checks; Tizen also checks its XML,
+script, ES2017 and unsupported-builtin checks; Tizen also checks its XML,
 minimum version, icon and exact privilege set. `tv:package-tizen` invokes the
 external Tizen CLI using a local `TIZEN_SIGNING_PROFILE`; signing material and
 WGT output stay outside Git. The neutral widget ID is

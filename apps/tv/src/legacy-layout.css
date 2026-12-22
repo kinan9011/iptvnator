@@ -1,5 +1,5 @@
 /*
- * Chromium 56 (Tizen 4.0) has no CSS grid (57) and no flex `gap`.
+ * Chromium 56 (Tizen 4.0) has no CSS grid (57).
  * Engines with grid ignore the first block; the second one, for
  * `display: contents`, also applies to Chromium 57-64 (Tizen 5.0 is 63).
  */
@@ -96,17 +96,6 @@
         justify-content: center;
     }
 
-    /* flex `gap` fallback */
-    .connection-status > * + * {
-        margin-left: 12px;
-    }
-    .backend-results > * + * {
-        margin-top: 12px;
-    }
-    .phone-pairing > * {
-        margin-right: 32px;
-    }
-
     @media (max-width: 1400px) {
         .poster-grid > * {
             width: calc((100% - 4 * var(--tv-card-gap)) / 5);
@@ -154,6 +143,7 @@
             width: 100%;
             margin-right: 0;
         }
+        .diagnostics-facts > :nth-child(5n),
         .diagnostics-facts > :nth-child(3n) {
             margin-right: 0;
         }

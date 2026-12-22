@@ -97,12 +97,17 @@ test('bundle check rejects APIs and selectors newer than Chromium 56', (t) => {
         'a.querySelector(`[b]:not(:focus):not(:focus-within)`);',
         'a.matches(":focus-within > b");',
         'c=`.r:focus-within>.p{opacity:1}`;',
+        'c=`.r:not(:focus-within){opacity:1}.r:not([data-tv-focus-within]){opacity:1}`;',
     ]) {
         bundle(code);
         assert.throws(() => verifyTvBundle(base), undefined, code);
     }
     bundle(
         'a.querySelector(`:focus-within`);c=`.r:focus-within>.p{opacity:1}.r[data-tv-focus-within]>.p{opacity:1}`;'
+    );
+    assert.ok(verifyTvBundle(base) > 0);
+    bundle(
+        'c=`.r:focus-within>.p:not(:focus-within){opacity:1}.r[data-tv-focus-within]>.p:not([data-tv-focus-within]){opacity:1}`;'
     );
     assert.ok(verifyTvBundle(base) > 0);
 });

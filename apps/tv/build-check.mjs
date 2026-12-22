@@ -36,7 +36,16 @@ export function verifyTvBundle(base) {
     );
     // …and every CSS rule that does needs its attribute twin.
     for (const [, list] of code.matchAll(/([^{}`]*:focus-within[^{}`]*)\{/g))
-        for (const selector of list.split(','))
+        for (const selector of list.split(',')) {
+            // On newer engines the attribute is never set, so the twin of a
+            // rule that only negates it would match everything.
+            assert.ok(
+                !selector.includes(':focus-within') ||
+                    selector
+                        .replace(/:not\([^()]*\)/g, '')
+                        .includes(':focus-within'),
+                'Negated :focus-within needs a positive one too: ' + selector
+            );
             assert.ok(
                 !selector.includes(':focus-within') ||
                     code.includes(
@@ -46,6 +55,7 @@ export function verifyTvBundle(base) {
                     ),
                 'No :focus-within fallback for ' + selector
             );
+        }
     // Chromium 56 rejects \p{…}: every property must be expanded at runtime.
     for (const [, name] of code.matchAll(/\\{1,2}[pP]\{([^}]+)\}/g))
         assert.ok(
