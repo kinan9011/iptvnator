@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:29:49Z
+updated-at: 2026-12-22T21:29:51Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:48:17Z
@@ -86,7 +86,8 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
   proof: 6d6bf51ad libs/tv/ui/src/virtual-collection.tsx measure(); test libs/tv/testing/virtual-collection.test.ts (failed on 8647810ee with the SyntaxError). RUN in Chromium 56.0.2924 at 1920x1080: Movies loads 540 while scrolling (was 60), after Back from item 84 and scrollTop=0 the first card is index 0, no errors
 - [x] Changing the sort order, the Favorites source filter and the Favorites type tab works on Chromium 56 without Element.scrollTo: no false 'not saved' message, focus restored, scroll reset (hunt finding 2, decision Kinan 2026-12-22)
   proof: libs/tv/ui/src/focus.ts scrollPageToTop, used in catalog-order.tsx and favorites.tsx; build-check.mjs bans .scrollTo(. RUN in Chromium 56: sort and Favorites source filter show no alert and keep focus on their control, type tab switches without TypeError; sort scrollTop 0. Tab-switch scroll position itself not measured (same helper)
-- [ ] scrollIntoView with block nearest and focus with preventScroll behave correctly on Chromium 56, with tests (hunt finding 3, from ZPCHYF, decision Kinan 2026-12-22)
+- [x] scrollIntoView with block nearest and focus with preventScroll behave correctly on Chromium 56, with tests (hunt finding 3, from ZPCHYF, decision Kinan 2026-12-22)
+  proof: apps/tv/src/legacy-dom.ts; tests apps/tv/legacy-dom.test.mjs. RUN: Chromium 56 nearest keeps a visible target (scrollTop 800 stays), preventScroll stays 0, arrow keys no longer jump to the top edge; shim compared with native scrollIntoView in modern Chromium on 4000 random nested scrollers, 0 differences
 - [ ] Every :focus-within style has a working fallback on Chromium 56: side rail labels show on remote focus, focused checkbox rows are highlighted, unfocused cards are dimmed (hunt finding 4, decision Kinan 2026-12-22)
 - [ ] Every 'display: grid' rule in apps/tv/src has a matching fallback in legacy-layout.css, including Live, settings, diagnostics facts and the Up next placeholder (hunt finding 5, from JA5EC1, decision Kinan 2026-12-22)
 - [ ] An abort or timeout after the response headers ends the body read on Chromium 56, with a test (hunt finding 6, decision Kinan 2026-12-22)
