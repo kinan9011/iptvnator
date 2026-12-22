@@ -136,6 +136,14 @@ for (const [name, change] of [
             ),
     ],
     [
+        'URLSearchParams record init',
+        (input) =>
+            writeFileSync(
+                join(input, 'assets/tv.js'),
+                'new URLSearchParams({a:1});'
+            ),
+    ],
+    [
         'multiple bundles',
         (input) => writeFileSync(join(input, 'assets/extra.js'), 'void 0;'),
     ],
@@ -150,8 +158,8 @@ for (const [name, change] of [
             writeFileSync(
                 join(input, 'config.xml'),
                 readFileSync(join(input, 'config.xml'), 'utf8').replace(
-                    'required_version="5.5"',
-                    'required_version="5.0"'
+                    'required_version="4.0"',
+                    'required_version="3.0"'
                 )
             ),
     ],

@@ -170,7 +170,10 @@ export class ProviderTransport implements ProviderGateway {
     ): Promise<unknown> {
         const targetId = await this.target(endpoint, signal);
         if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
-        const query = new URLSearchParams({ targetId });
+        // Record init needs Chromium 61; Tizen 4 (Chromium 56) would send
+        // "[object Object]" and the backend would answer 400 Missing targetId.
+        const query = new URLSearchParams();
+        query.set('targetId', targetId);
         if (route === 'parse') {
             query.set('keepAlive', '1');
             if (source.userAgent) query.set('userAgent', source.userAgent);

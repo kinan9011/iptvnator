@@ -1,0 +1,141 @@
+/*
+ * Chromium 56 (Tizen 4.0) has no CSS grid (57) and no flex `gap`.
+ * Engines with grid ignore every rule in this file.
+ */
+@supports not (display: grid) {
+    /* poster-grid: 6 columns, 24px column gap */
+    .poster-grid,
+    .station-grid,
+    .episode-grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .poster-grid > * {
+        width: calc((100% - 5 * 24px) / 6);
+        margin: 0 24px 32px 0;
+    }
+    .poster-grid > :nth-child(6n) {
+        margin-right: 0;
+    }
+    .station-grid > * {
+        width: calc((100% - 2 * 24px) / 3);
+        margin: 0 24px 24px 0;
+    }
+    .station-grid > :nth-child(3n) {
+        margin-right: 0;
+    }
+    .episode-grid > * {
+        width: calc((100% - 2 * 22px) / 3);
+        margin: 0 22px 22px 0;
+    }
+    .episode-grid > :nth-child(3n) {
+        margin-right: 0;
+    }
+
+    /* two-pane layouts */
+    .live-layout,
+    .programme-guide-body,
+    .about-columns {
+        display: flex;
+    }
+    .live-layout > :first-child {
+        width: 38%;
+        flex-shrink: 0;
+        margin-right: 42px;
+    }
+    .live-layout > :last-child {
+        flex: 1;
+        min-width: 0;
+    }
+    .programme-guide-body > :first-child {
+        flex: 1.1;
+        min-width: 0;
+        margin-right: 44px;
+    }
+    .programme-guide-body > :last-child {
+        flex: 1;
+        min-width: 0;
+    }
+    .about-columns > :first-child {
+        flex: 1.3;
+        min-width: 0;
+        margin-right: 36px;
+    }
+    .about-columns > :last-child {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* flex `gap` fallback */
+    .connection-status > * + * {
+        margin-left: 12px;
+    }
+    .backend-results > * + * {
+        margin-top: 12px;
+    }
+    .phone-pairing > * {
+        margin-right: 32px;
+    }
+
+    @media (max-width: 1400px) {
+        .poster-grid > * {
+            width: calc((100% - 4 * 24px) / 5);
+            margin-right: 24px;
+        }
+        .poster-grid > :nth-child(6n) {
+            margin-right: 24px;
+        }
+        .poster-grid > :nth-child(5n) {
+            margin-right: 0;
+        }
+        .live-layout > :first-child {
+            margin-right: 24px;
+        }
+        .programme-guide-body > :first-child {
+            margin-right: 24px;
+        }
+        .about-columns {
+            display: block;
+        }
+        .about-columns > :first-child {
+            margin: 0 0 16px;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .poster-grid > * {
+            width: calc((100% - 2 * 24px) / 3);
+            margin-right: 24px;
+        }
+        .poster-grid > :nth-child(5n) {
+            margin-right: 24px;
+        }
+        .poster-grid > :nth-child(3n) {
+            margin-right: 0;
+        }
+        .station-grid > * {
+            width: calc((100% - 24px) / 2);
+            margin-right: 24px;
+        }
+        .station-grid > :nth-child(3n) {
+            margin-right: 24px;
+        }
+        .station-grid > :nth-child(2n) {
+            margin-right: 0;
+        }
+        .episode-grid > * {
+            width: calc((100% - 22px) / 2);
+            margin-right: 22px;
+        }
+        .episode-grid > :nth-child(3n) {
+            margin-right: 22px;
+        }
+        .episode-grid > :nth-child(2n) {
+            margin-right: 0;
+        }
+        .live-layout > :first-child {
+            width: 42%;
+            margin-right: 18px;
+        }
+    }
+}

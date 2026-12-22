@@ -101,7 +101,7 @@ export function verifyTizenPackage(input) {
                 .getAttribute('id')
                 .startsWith(application.getAttribute('package') + '.')
         );
-        assert.equal(application.getAttribute('required_version'), '5.5');
+        assert.equal(application.getAttribute('required_version'), '4.0');
         assert.equal(
             xml.querySelector('content')?.getAttribute('src'),
             'index.html'

@@ -4,7 +4,7 @@ IPTVnator is not in the Samsung TV store. You build it, sign it with your own
 free Samsung certificate and install it on your TV in Developer Mode. Nobody
 else can sign it for your TV, and no signed app is published with IPTVnator.
 
-The experimental package targets Tizen 5.5 and newer. The
+The experimental package targets Tizen 4.0 (2018) and newer. The
 [device checklist](../../../docs/development/tv-tizen-validation.md) records
 community test results and the remaining hardware checks.
 

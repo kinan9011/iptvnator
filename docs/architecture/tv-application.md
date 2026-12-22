@@ -4,9 +4,16 @@ The TV client is a separate Preact 10 application (`apps/tv`), with feature,
 UI, data-access and pure contracts under `libs/tv`. It does not load the Angular
 renderer, Electron bridge, Node runtime or another player engine.
 The approved target is LG OLED55BX9LB, firmware 04.64.00, webOS 5.x / Chromium 68.
-Samsung Tizen TV uses the same client/build, with a minimum of Tizen 5.5
-(2020, Chromium 69). Tizen 5.0 (2019, Chromium 63) is below the build's Chromium
-68 floor; see Samsung's [engine table](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html).
+Samsung Tizen TV uses the same client/build, with a minimum of Tizen 4.0
+(2018, Chromium 56). The build lowers syntax to `chrome56`/ES2017 and
+`apps/tv/src/legacy-polyfills.ts` shims `Promise.finally`, `padStart` and
+`AbortController` (with a fetch wrapper) and `Intl.DateTimeFormat#formatToParts`.
+Shared code builds `\p{…}` regular expressions at load time, which Chromium 56
+rejects; the build expands `L`, `Ll`, `N` and `M` into plain ranges
+(`apps/tv/unicode-classes.ts`), a `RegExp` shim applies them, and `verify-build`
+fails on any other property. A startup error handler prints the failure on screen
+instead of a black page. `legacy-layout.css` replaces CSS grid and flex `gap`
+where unsupported. Tizen 4.0 is not hardware-verified. See Samsung's [engine table](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html).
 The [community device report](../development/tv-tizen-validation.md#community-device-test)
 records verified scenarios on a Samsung Q60C with Tizen 9.0 and remaining checks.
 
@@ -29,7 +36,7 @@ records verified scenarios on a Samsung Q60C with Tizen 9.0 and remaining checks
   with the LG app. It serves the provider routes on loopback; see
   [Provider gateways](#provider-gateways).
 
-The Vite build targets `chrome68`, emits a single classic deferred IIFE and
+The Vite build targets `chrome56`, emits a single classic deferred IIFE and
 relative assets for packaged `file://` launch. Runtime module inspection rejects
 Angular, NgRx, RxJS and Electron. TV client lint rejects Node/framework imports
 and existing domain/type constraints remain additive.

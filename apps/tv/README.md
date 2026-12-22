@@ -37,10 +37,10 @@ portraits. They are browser captures of the TV interface._
 | LG webOS 5.x / Chromium 68 | Compatibility target. Hardware validation uses an LG BX (2020). |
 | Later LG webOS versions | Hardware testing pending. |
 | LG webOS 4.x and earlier | Below the current compatibility target. |
-| Samsung Tizen 5.5+ | Experimental build target. Community tested on Samsung Q60C (2023) with Tizen 9.0. See the [device test results](../../docs/development/tv-tizen-validation.md#community-device-test). |
+| Samsung Tizen 4.0+ | Experimental build target (Tizen 4.0/Chromium 56 not yet hardware-verified). Community tested on Samsung Q60C (2023) with Tizen 9.0. See the [device test results](../../docs/development/tv-tizen-validation.md#community-device-test). |
 | Android TV and other TV platforms | No package available. |
 
-The build targets Chromium 68. LG lists the engine used by each platform in its
+The build targets Chromium 56 (Tizen 4.0), which also covers LG's Chromium 68. LG lists the engine used by each platform in its
 [webOS compatibility table](https://webostv.developer.lge.com/develop/specifications/web-api-and-web-engine).
 Stream formats, codecs, audio and seeking depend on the TV and provider; a
 successful browser test does not establish native playback compatibility.

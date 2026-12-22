@@ -87,6 +87,7 @@ Thumbs.db
 !.claude/skills/issue-triage
 .codex/
 .plans
+.planning/
 
 # Native Electron addons
 apps/electron-backend/native/build/

@@ -3,6 +3,7 @@ import preact from '@preact/preset-vite';
 import { resolve } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { tvBuildInfo } from './build-info';
+import { unicodeClasses } from './unicode-classes';
 const workspace = process.cwd();
 const buildInfo = tvBuildInfo(workspace);
 const paths = JSON.parse(readFileSync('tsconfig.base.json', 'utf8'))
@@ -10,7 +11,10 @@ const paths = JSON.parse(readFileSync('tsconfig.base.json', 'utf8'))
 export default defineConfig({
     root: resolve(workspace, 'apps/tv'),
     base: './',
-    define: { __TV_BUILD_INFO__: JSON.stringify(buildInfo) },
+    define: {
+        __TV_BUILD_INFO__: JSON.stringify(buildInfo),
+        __TV_UNICODE_CLASSES__: JSON.stringify(unicodeClasses()),
+    },
     plugins: [
         preact({ devToolsEnabled: false }),
         {
@@ -67,8 +71,8 @@ export default defineConfig({
     build: {
         outDir: '../../dist/apps/tv',
         emptyOutDir: true,
-        target: ['chrome68', 'es2018'],
-        cssTarget: 'chrome68',
+        target: ['chrome56', 'es2017'],
+        cssTarget: 'chrome56',
         modulePreload: false,
         rollupOptions: {
             output: { format: 'iife' },

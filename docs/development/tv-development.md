@@ -236,8 +236,8 @@ and [remote launch parameters](https://github.com/webosbrew/webos-homebrew-chann
 
 ## Samsung Tizen TV
 
-Minimum: Tizen TV 5.5 (2020, Chromium 69), the first Samsung engine above the
-shared Chromium 68 build floor. See the [engine table](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html).
+Minimum: Tizen TV 4.0 (2018, Chromium 56), the shared build floor; legacy
+shims live in `apps/tv/src/legacy-polyfills.ts` and `legacy-layout.css`. See the [engine table](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html).
 No Samsung TV is certified yet; use the [acceptance checklist](tv-tizen-validation.md).
 Owners sign and install it themselves in Developer Mode: [Samsung TV guide](../../apps/tv/tizen/README.md).
 

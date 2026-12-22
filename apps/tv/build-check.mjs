@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { strict as assert } from 'node:assert';
+import { TV_UNICODE_PROPERTIES } from './unicode-classes.ts';
 
 const require = createRequire(import.meta.url);
 const parser = createRequire(require.resolve('eslint'))('espree');
@@ -18,10 +19,18 @@ export function verifyTvBundle(base) {
         'TV must ship one classic JavaScript bundle'
     );
     const code = readFileSync(base + '/assets/' + scripts[0], 'utf8');
-    parser.parse(code, { ecmaVersion: 2018 });
+    parser.parse(code, { ecmaVersion: 2017 });
     assert.doesNotMatch(
         code,
-        /\bglobalThis\b|Object\.fromEntries|\.flatMap\(|\.replaceAll\(|Promise\.allSettled/
+        /\bglobalThis\b|Object\.fromEntries|\.flatMap\(|\.replaceAll\(|Promise\.allSettled|\.flat\(|\.matchAll\(|\.trim(?:Start|End)\(|AbortSignal\.(?:timeout|any)|new URLSearchParams\(\s*\{/
     );
+    // Chromium 56 rejects \p{…}: every property must be expanded at runtime.
+    for (const [, name] of code.matchAll(/\\{1,2}[pP]\{([^}]+)\}/g))
+        assert.ok(
+            TV_UNICODE_PROPERTIES.includes(name),
+            'Unicode property \\p{' +
+                name +
+                '} is not supported by the TV legacy shim'
+        );
     return Buffer.byteLength(code);
 }
