@@ -64,6 +64,11 @@ export function pageScroller(): HTMLElement | null {
         document.querySelector<HTMLElement>('main')
     );
 }
+/** Back to the top of the page. No `scrollTo`: Chromium 56 has no such method. */
+export function scrollPageToTop() {
+    const main = document.querySelector('main');
+    if (main) main.scrollTop = 0;
+}
 export function focusKey() {
     return (document.activeElement as HTMLElement)?.dataset.focus ?? '';
 }

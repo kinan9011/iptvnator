@@ -3,23 +3,34 @@
  * Engines with grid ignore every rule in this file.
  */
 @supports not (display: grid) {
-    /* poster-grid: 6 columns, 24px column gap */
+    /*
+     * Each block mirrors the grid rule it replaces: same tracks and gaps.
+     * The list window reads columns and gaps back from these margins.
+     */
     .poster-grid,
     .station-grid,
     .episode-grid {
         display: flex;
         flex-wrap: wrap;
     }
+    /* A grid has no gap below its last row: take the margin back. */
+    .poster-grid {
+        margin-bottom: -40px;
+    }
+    .station-grid {
+        margin-bottom: calc(-1 * var(--tv-space-3));
+    }
     .poster-grid > * {
-        width: calc((100% - 5 * 24px) / 6);
-        margin: 0 24px 32px 0;
+        width: calc((100% - 5 * var(--tv-card-gap)) / 6);
+        min-width: 0;
+        margin: 0 var(--tv-card-gap) 40px 0;
     }
     .poster-grid > :nth-child(6n) {
         margin-right: 0;
     }
     .station-grid > * {
-        width: calc((100% - 2 * 24px) / 3);
-        margin: 0 24px 24px 0;
+        width: calc((100% - 2 * var(--tv-space-3)) / 3);
+        margin: 0 var(--tv-space-3) var(--tv-space-3) 0;
     }
     .station-grid > :nth-child(3n) {
         margin-right: 0;
@@ -39,9 +50,9 @@
         display: flex;
     }
     .live-layout > :first-child {
-        width: 38%;
+        width: 57%;
         flex-shrink: 0;
-        margin-right: 42px;
+        margin-right: 36px;
     }
     .live-layout > :last-child {
         flex: 1;
@@ -66,6 +77,24 @@
         min-width: 0;
     }
 
+    /* `repeat(auto-fill, minmax(220px, 1fr))`: column count per width. */
+    .diagnostics-facts {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .diagnostics-facts > * {
+        width: calc((100% - 4 * var(--tv-space-4)) / 5);
+        margin-right: var(--tv-space-4);
+    }
+    .diagnostics-facts > :nth-child(5n) {
+        margin-right: 0;
+    }
+    .tv-up-next__placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
     /* flex `gap` fallback */
     .connection-status > * + * {
         margin-left: 12px;
@@ -79,11 +108,10 @@
 
     @media (max-width: 1400px) {
         .poster-grid > * {
-            width: calc((100% - 4 * 24px) / 5);
-            margin-right: 24px;
+            width: calc((100% - 4 * var(--tv-card-gap)) / 5);
         }
         .poster-grid > :nth-child(6n) {
-            margin-right: 24px;
+            margin-right: var(--tv-card-gap);
         }
         .poster-grid > :nth-child(5n) {
             margin-right: 0;
@@ -100,25 +128,39 @@
         .about-columns > :first-child {
             margin: 0 0 16px;
         }
+        .diagnostics-facts > * {
+            width: calc((100% - 2 * var(--tv-space-4)) / 3);
+        }
+        .diagnostics-facts > :nth-child(5n) {
+            margin-right: var(--tv-space-4);
+        }
+        .diagnostics-facts > :nth-child(3n) {
+            margin-right: 0;
+        }
     }
 
     @media (max-width: 900px) {
         .poster-grid > * {
-            width: calc((100% - 2 * 24px) / 3);
-            margin-right: 24px;
+            width: calc((100% - 2 * var(--tv-card-gap)) / 3);
         }
         .poster-grid > :nth-child(5n) {
-            margin-right: 24px;
+            margin-right: var(--tv-card-gap);
         }
         .poster-grid > :nth-child(3n) {
             margin-right: 0;
         }
+        .diagnostics-facts > * {
+            width: 100%;
+            margin-right: 0;
+        }
+        .diagnostics-facts > :nth-child(3n) {
+            margin-right: 0;
+        }
         .station-grid > * {
-            width: calc((100% - 24px) / 2);
-            margin-right: 24px;
+            width: calc((100% - var(--tv-space-3)) / 2);
         }
         .station-grid > :nth-child(3n) {
-            margin-right: 24px;
+            margin-right: var(--tv-space-3);
         }
         .station-grid > :nth-child(2n) {
             margin-right: 0;
@@ -134,8 +176,22 @@
             margin-right: 0;
         }
         .live-layout > :first-child {
-            width: 42%;
+            width: 60%;
             margin-right: 18px;
         }
+    }
+}
+
+/*
+ * `display: contents` arrived in Chromium 65. Without it the settings root is a
+ * box of its own and must pass the page column on, so tabs and panel scroll
+ * alone. Its header can then no longer move above a connection alert.
+ */
+@supports not (display: contents) {
+    .settings-screen {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
     }
 }

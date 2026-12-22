@@ -82,22 +82,44 @@ export function VirtualCollection<T extends { id: string }>({
         const measure = () => {
             const current = latest.current;
             // Measure an item without focus: the focused card is scaled.
-            const first =
-                grid.current?.querySelector<HTMLElement>(
-                    '[data-virtual-index]:not(:focus):not(:focus-within)'
-                ) ??
-                grid.current?.querySelector<HTMLElement>(
+            // No `:not(:focus-within)`: Chromium 56 rejects the selector.
+            const cells = Array.from(
+                grid.current?.querySelectorAll<HTMLElement>(
                     '[data-virtual-index]'
-                );
+                ) ?? []
+            );
+            const first =
+                cells.find((cell) => !cell.contains(document.activeElement)) ??
+                cells[0];
             if (!first || !element.offsetWidth || !root.clientHeight) return;
             const style = getComputedStyle(grid.current!);
-            const columns =
-                layout === 'channels'
-                    ? 1
-                    : style.gridTemplateColumns.split(' ').filter(Boolean)
-                          .length;
-            const gap =
-                parseFloat(style.rowGap) || (layout === 'channels' ? 9 : 0);
+            let columns = 1;
+            let rowGap = style.rowGap;
+            if (layout !== 'channels') {
+                if (style.gridTemplateColumns !== undefined)
+                    columns = style.gridTemplateColumns
+                        .split(' ')
+                        .filter(Boolean).length;
+                else {
+                    // No CSS grid (Chromium 56): `legacy-layout.css` wraps a
+                    // flex row and spaces it with margins.
+                    const margins = getComputedStyle(cells[0]);
+                    const columnGap = parseFloat(margins.marginRight) || 0;
+                    const width =
+                        grid.current!.clientWidth -
+                        (parseFloat(style.paddingLeft) || 0) -
+                        (parseFloat(style.paddingRight) || 0);
+                    columns = Math.max(
+                        1,
+                        Math.round(
+                            (width + columnGap) /
+                                (cells[0].offsetWidth + columnGap)
+                        )
+                    );
+                    rowGap = margins.marginBottom;
+                }
+            }
+            const gap = parseFloat(rowGap) || (layout === 'channels' ? 9 : 0);
             const track =
                 layout === 'episodes' ? parseFloat(style.gridAutoRows) : NaN;
             const step =

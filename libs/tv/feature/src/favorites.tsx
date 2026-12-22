@@ -5,6 +5,7 @@ import {
     TvSelect,
     VirtualCollection,
     restoreFocus,
+    scrollPageToTop,
 } from '@iptvnator/tv/ui';
 import { Kind, Media } from '@iptvnator/tv/util';
 import { TvModel } from './use-tv';
@@ -34,7 +35,7 @@ async function saveScope(
     try {
         await tv.update((data) => ({ ...data, favoriteScope: value }));
         tv.clearError('Retry favorite filter');
-        document.querySelector('main')?.scrollTo(0, 0);
+        scrollPageToTop();
         restoreFocus(
             'favorite-sources',
             '',
@@ -100,7 +101,7 @@ export function Favorites({
                         onClick={() => {
                             actions.leave();
                             tv.setRoute({ ...tv.route, kind: value, page: 0 });
-                            document.querySelector('main')?.scrollTo(0, 0);
+                            scrollPageToTop();
                         }}
                     >
                         {label} <span>{favoritesFor(tv, value).length}</span>

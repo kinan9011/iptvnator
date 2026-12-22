@@ -6,14 +6,25 @@ renderer, Electron bridge, Node runtime or another player engine.
 The approved target is LG OLED55BX9LB, firmware 04.64.00, webOS 5.x / Chromium 68.
 Samsung Tizen TV uses the same client/build, with a minimum of Tizen 4.0
 (2018, Chromium 56). The build lowers syntax to `chrome56`/ES2017 and
-`apps/tv/src/legacy-polyfills.ts` shims `Promise.finally`, `padStart` and
-`AbortController` (with a fetch wrapper) and `Intl.DateTimeFormat#formatToParts`.
+`apps/tv/src/legacy-polyfills.ts` shims `Promise.finally`, `padStart`,
+`AbortController` and `Intl.DateTimeFormat#formatToParts`. Its fetch wrapper
+(`legacy-fetch.ts`) ends the wait on abort, for headers and body reads alike; the
+network request itself is not cancelled. `legacy-dom.ts` adds
+`scrollIntoView` options, `focus({ preventScroll })` and a
+`data-tv-focus-within` attribute. The build duplicates every `:focus-within` CSS
+rule for that attribute (`apps/tv/focus-within-css.ts`), so write the plain
+selector in styles and never in a selector query. `Element.scrollTo`,
+`ResizeObserver` and similar newer DOM methods are not shimmed: `verify-build`
+rejects them.
 Shared code builds `\p{…}` regular expressions at load time, which Chromium 56
 rejects; the build expands `L`, `Ll`, `N` and `M` into plain ranges
 (`apps/tv/unicode-classes.ts`), a `RegExp` shim applies them, and `verify-build`
 fails on any other property. A startup error handler prints the failure on screen
-instead of a black page. `legacy-layout.css` replaces CSS grid and flex `gap`
-where unsupported. Tizen 4.0 is not hardware-verified. See Samsung's [engine table](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html).
+instead of a black page. `legacy-layout.css` replaces CSS grid, flex `gap` and
+`display: contents` where unsupported; every grid rule needs its fallback there
+(`apps/tv/legacy-dom.test.mjs` checks the selectors, not the measurements).
+Without grid, `VirtualCollection` reads columns and row gap from the fallback's
+item margins. Tizen 4.0 is not hardware-verified. See Samsung's [engine table](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html).
 The [community device report](../development/tv-tizen-validation.md#community-device-test)
 records verified scenarios on a Samsung Q60C with Tizen 9.0 and remaining checks.
 

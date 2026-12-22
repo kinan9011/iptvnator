@@ -1,4 +1,4 @@
-import { TvSelect } from '@iptvnator/tv/ui';
+import { TvSelect, scrollPageToTop } from '@iptvnator/tv/ui';
 import { useState } from 'preact/hooks';
 import { normalizeCatalogSort } from '@iptvnator/tv/util';
 import { TvModel } from './use-tv';
@@ -27,7 +27,7 @@ export function CatalogOrder({
                             ...data,
                             catalogSort: { ...data.catalogSort, [kind]: next },
                         }));
-                        document.querySelector('main')?.scrollTo(0, 0);
+                        scrollPageToTop();
                     } catch {
                         tv.setError(
                             'Sort order was not saved. Free TV storage and retry.'

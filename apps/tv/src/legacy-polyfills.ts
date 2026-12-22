@@ -1,3 +1,5 @@
+import { installLegacyDom } from './legacy-dom';
+import { abortableFetch } from './legacy-fetch';
 import { dateTimeParts, expandPropertyEscapes } from './legacy-regexp';
 
 /**
@@ -85,23 +87,10 @@ class LegacyAbortController {
 if (typeof window.AbortController !== 'function') {
     define(window, 'AbortController', LegacyAbortController);
     define(window, 'AbortSignal', LegacyAbortSignal);
-    // Chromium 56 fetch ignores `signal`: reject on abort so timeouts and
-    // navigation cancels do not hang. ponytail: the network request itself is
-    // not cancelled and a body already being read is not interrupted.
-    const nativeFetch = window.fetch.bind(window);
-    window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
-        const signal = init?.signal as unknown as LegacyAbortSignal | undefined;
-        if (!signal) return nativeFetch(input, init);
-        if (signal.aborted) return Promise.reject(signal.reason);
-        return new Promise<Response>((resolve, reject) => {
-            const onAbort = () => reject(signal.reason);
-            signal.addEventListener('abort', onAbort);
-            nativeFetch(input, init)
-                .then(resolve, reject)
-                .then(() => signal.removeEventListener('abort', onAbort));
-        });
-    };
+    window.fetch = abortableFetch(window.fetch.bind(window));
 }
+
+installLegacyDom(window);
 
 // `\p{…}` needs Chromium 64. Shared code builds such patterns at load time, so
 // without this the whole bundle throws before the first render.

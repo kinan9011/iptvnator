@@ -80,3 +80,29 @@ test('bundle check rejects Unicode properties the shim cannot expand', (t) => {
     bundle('\\\\p{Script=Han}');
     assert.throws(() => verifyTvBundle(base), /Script=Han/);
 });
+
+test('bundle check rejects APIs and selectors newer than Chromium 56', (t) => {
+    const base = mkdtempSync(join(tmpdir(), 'tv-bundle-'));
+    t.after(() => rmSync(base, { recursive: true, force: true }));
+    mkdirSync(join(base, 'assets'));
+    writeFileSync(
+        join(base, 'index.html'),
+        '<script defer src="./assets/a.js"></script>'
+    );
+    const bundle = (code) => writeFileSync(join(base, 'assets/a.js'), code);
+    for (const code of [
+        'a.scrollTo(0,0);',
+        'a?.scrollBy(0,1);',
+        'new ResizeObserver(a);',
+        'a.querySelector(`[b]:not(:focus):not(:focus-within)`);',
+        'a.matches(":focus-within > b");',
+        'c=`.r:focus-within>.p{opacity:1}`;',
+    ]) {
+        bundle(code);
+        assert.throws(() => verifyTvBundle(base), undefined, code);
+    }
+    bundle(
+        'a.querySelector(`:focus-within`);c=`.r:focus-within>.p{opacity:1}.r[data-tv-focus-within]>.p{opacity:1}`;'
+    );
+    assert.ok(verifyTvBundle(base) > 0);
+});

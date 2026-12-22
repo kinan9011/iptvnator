@@ -24,6 +24,28 @@ export function verifyTvBundle(base) {
         code,
         /\bglobalThis\b|Object\.fromEntries|\.flatMap\(|\.replaceAll\(|Promise\.allSettled|\.flat\(|\.matchAll\(|\.trim(?:Start|End)\(|AbortSignal\.(?:timeout|any)|new URLSearchParams\(\s*\{/
     );
+    // DOM methods newer than Chromium 56 (`scrollTo` is 61).
+    assert.doesNotMatch(
+        code,
+        /\.(?:scroll(?:To|By)|replaceChildren|toggleAttribute)\(|\bnew ResizeObserver\b/
+    );
+    // Chromium 56 rejects `:focus-within`. A selector query must not use it…
+    assert.doesNotMatch(
+        code,
+        /(?:querySelector(?:All)?|closest|matches)\(\s*[`'"](?:[^`'"]+:focus-within|:focus-within[^`'"])/
+    );
+    // …and every CSS rule that does needs its attribute twin.
+    for (const [, list] of code.matchAll(/([^{}`]*:focus-within[^{}`]*)\{/g))
+        for (const selector of list.split(','))
+            assert.ok(
+                !selector.includes(':focus-within') ||
+                    code.includes(
+                        selector
+                            .split(':focus-within')
+                            .join('[data-tv-focus-within]')
+                    ),
+                'No :focus-within fallback for ' + selector
+            );
     // Chromium 56 rejects \p{…}: every property must be expanded at runtime.
     for (const [, name] of code.matchAll(/\\{1,2}[pP]\{([^}]+)\}/g))
         assert.ok(

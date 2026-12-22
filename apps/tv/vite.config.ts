@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { tvBuildInfo } from './build-info';
 import { unicodeClasses } from './unicode-classes';
+import { focusWithinFallback } from './focus-within-css';
 const workspace = process.cwd();
 const buildInfo = tvBuildInfo(workspace);
 const paths = JSON.parse(readFileSync('tsconfig.base.json', 'utf8'))
@@ -67,6 +68,7 @@ export default defineConfig({
                 replacement: resolve(workspace, paths[find][0]),
             })),
     },
+    css: { postcss: { plugins: [focusWithinFallback] } },
     server: { port: 4310, strictPort: true },
     build: {
         outDir: '../../dist/apps/tv',
