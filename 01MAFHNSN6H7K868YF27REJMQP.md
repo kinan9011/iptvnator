@@ -1,11 +1,11 @@
 ---
 id: 01MAFHNSN6H7K868YF27REJMQP
-title: "Step 0: commit Tizen 4 work to a branch, start feat/tv-scale-remote-nav"
+title: "Step 0: Tizen 4 support committed on its own branch"
 status: todo
 ready: true
 creator: Kinan
 assignee: Kinan
-goal: "The uncommitted Tizen 4 work is committed on its own branch, and the scale/remote-nav work starts on a fresh branch from it."
+goal: "The Tizen 4 work is committed and pushed on feat/tv-tizen-4-support, ready as the base for JA5EC1 and the three phases."
 context: |-
   Tizen 4.0 (Chromium 56) support sits uncommitted on master.
   Phases 1-3 build on it, so commit it first.
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T19:06:30Z
+updated-at: 2026-12-22T20:15:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3097820
 claimed-at: 2026-12-22T19:01:52Z
