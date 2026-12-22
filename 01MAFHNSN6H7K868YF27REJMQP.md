@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T22:30:26Z
+updated-at: 2026-12-22T22:30:28Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T22:05:33Z
@@ -123,6 +123,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-22 22:05 · Kinan** — bughunt: done at 3a2d0e777 - 0 findings (0 change, 0 pre-existing) in 32 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: .changes/tv-tizen-4.md .claude/settings.json .gitignore CLAUDE.md apps/tv/PRODUCT.md apps/tv/README.md apps/tv/build-check.mjs apps/tv/focus-within-css.ts apps/tv/legacy-compat.test.mjs apps/tv/legacy-dom.test.mjs apps/tv/src/build-info.d.ts apps/tv/src/legacy-dom.ts apps/tv/src/legacy-fetch.ts apps/tv/src/legacy-layout.css apps/tv/src/legacy-polyfills.ts apps/tv/src/legacy-regexp.ts apps/tv/src/main.tsx apps/tv/tizen-package.mjs apps/tv/tizen-package.test.mjs apps/tv/tizen/README.md apps/tv/tizen/config.xml apps/tv/unicode-classes.ts apps/tv/verify-build.mjs apps/tv/vite.config.ts docs/architecture/tv-application.md docs/development/tv-development.md libs/tv/data-access/src/transport.ts libs/tv/feature/src/catalog-order.tsx libs/tv/feature/src/favorites.tsx libs/tv/testing/virtual-collection.test.ts libs/tv/ui/src/focus.ts libs/tv/ui/src/virtual-collection.tsx
 - **2026-12-22 22:30 · Kinan** — review checks at 3a2d0e777 (Node 24): tv test, lint, typecheck, verify-build pass; agents:validate and release:notes:validate pass; tv-e2e 294 passed, 1 skipped, 2 failed. tmdb-person.e2e.ts:545 fails the same on cb9293dd8 (exported copy). home-feature.e2e.ts:716 failed once under load, then passed 5 of 5 alone. Chromium 56.0.2924 and 160 run against the built bundle. /tmp was full during the run (14 GB from several sessions); nothing of other sessions was deleted.
 - **2026-12-22 22:30 · Kinan** — review: done at 3a2d0e777
+- **2026-12-22 22:30 · Kinan** — review: fix-now: (1) legacy-layout.css:99-108 delete the three doubled flex gap margins; (2) legacy-layout.css:157 add .diagnostics-facts > :nth-child(5n) to the margin-right 0 rule for 900px
 
 ## Definition of Done
 
