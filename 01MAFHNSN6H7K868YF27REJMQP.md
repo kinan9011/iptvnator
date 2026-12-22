@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T22:30:53Z
+updated-at: 2026-12-22T23:37:44Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T22:30:53Z
@@ -125,6 +125,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-22 22:30 · Kinan** — review: done at 3a2d0e777
 - **2026-12-22 22:30 · Kinan** — review: fix-now: (1) legacy-layout.css:99-108 delete the three doubled flex gap margins; (2) legacy-layout.css:157 add .diagnostics-facts > :nth-child(5n) to the margin-right 0 rule for 900px
 - **2026-12-22 22:30 · Kinan** — review: DoD 1 - origin/feat/tv-tizen-4-support is at 8647810ee and misses 6d6bf51ad and 3a2d0e777; push together with the fix-now commit and renew the DoD 1 proof
+- **2026-12-22 23:37 · Kinan** — teamlead 2026-12-23: the Chromium 56 copy moved from /tmp to /home/rukawa/.cache/rejmqp-cr56 (a link stays at scratchpad/cr56), because /tmp was full. For docker, mount the real path. /tmp ran down to 68 MB at 00:37 during pr:check: a failure with ENOSPC or a cut-off run in that window is not a code fault. Delete the folder once REJMQP is accepted and JA5EC1 no longer needs it.
 
 ## Definition of Done
 
