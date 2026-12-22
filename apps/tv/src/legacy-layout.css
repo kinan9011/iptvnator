@@ -1,6 +1,7 @@
 /*
  * Chromium 56 (Tizen 4.0) has no CSS grid (57) and no flex `gap`.
- * Engines with grid ignore every rule in this file.
+ * Engines with grid ignore the first block; the second one, for
+ * `display: contents`, also applies to Chromium 57-64 (Tizen 5.0 is 63).
  */
 @supports not (display: grid) {
     /*

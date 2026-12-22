@@ -24,7 +24,11 @@ instead of a black page. `legacy-layout.css` replaces CSS grid, flex `gap` and
 `display: contents` where unsupported; every grid rule needs its fallback there
 (`apps/tv/legacy-dom.test.mjs` checks the selectors, not the measurements).
 Without grid, `VirtualCollection` reads columns and row gap from the fallback's
-item margins. Tizen 4.0 is not hardware-verified. See Samsung's [engine table](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html).
+item margins.
+Engines between 56 and current ones take a mixed path, so each shim tests its
+own feature, never an engine generation: Tizen 5.0 (Chromium 63) has real grid,
+but names the row gap `gridRowGap` and still needs the `display: contents`,
+`preventScroll`, `AbortController` and `\p{…}` fallbacks. Tizen 4.0 is not hardware-verified. See Samsung's [engine table](https://developer.samsung.com/smarttv/develop/specifications/web-engine-specifications.html).
 The [community device report](../development/tv-tizen-validation.md#community-device-test)
 records verified scenarios on a Samsung Q60C with Tizen 9.0 and remaining checks.
 

@@ -94,7 +94,8 @@ export function VirtualCollection<T extends { id: string }>({
             if (!first || !element.offsetWidth || !root.clientHeight) return;
             const style = getComputedStyle(grid.current!);
             let columns = 1;
-            let rowGap = style.rowGap;
+            // `rowGap` is 66; Chromium 57-65 name it `gridRowGap`.
+            let rowGap = style.rowGap ?? style.gridRowGap;
             if (layout !== 'channels') {
                 if (style.gridTemplateColumns !== undefined)
                     columns = style.gridTemplateColumns
