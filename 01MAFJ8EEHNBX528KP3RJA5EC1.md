@@ -14,11 +14,12 @@ definition-of-done: Each redesigned screen verified on Chromium 56 or a Tizen 4 
 tags:
   - tv
   - tizen
-blocked-by: []
+blocked-by:
+  - 01MAFHNSN6H7K868YF27REJMQP
 related: []
 commits: []
 created-at: 2026-12-22T19:04:41Z
-updated-at: 2026-12-22T20:15:10Z
+updated-at: 2026-12-22T20:15:26Z
 updated-by: Kinan
 ---
 
