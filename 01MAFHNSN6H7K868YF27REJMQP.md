@@ -1,7 +1,7 @@
 ---
 id: 01MAFHNSN6H7K868YF27REJMQP
 title: "Step 0: Tizen 4 support committed on its own branch"
-status: in-progress
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T22:05:33Z
+updated-at: 2026-12-22T22:05:35.001Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T22:05:33Z
