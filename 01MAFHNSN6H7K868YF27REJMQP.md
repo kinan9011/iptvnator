@@ -1,0 +1,31 @@
+---
+id: 01MAFHNSN6H7K868YF27REJMQP
+title: "Step 0: commit Tizen 4 work to a branch, start feat/tv-scale-remote-nav"
+status: todo
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "The uncommitted Tizen 4 work is committed on its own branch, and the scale/remote-nav work starts on a fresh branch from it."
+context: |-
+  Tizen 4.0 (Chromium 56) support sits uncommitted on master.
+  Phases 1-3 build on it, so commit it first.
+  Copied from Kanzo iptvnator#211 (created 2026-11-14). Plan file linked from Kanzo #211 (/home/kinan/.claude/plans/the-app-now-works-cozy-cherny.md) is not on this machine as of 2026-12-22; this ticket holds the full task text.
+definition-of-done: "Branch feat/tv-tizen-4-support holds a commit 'feat(tv): support Samsung Tizen 4.0 (Chromium 56)' with all the work, including .claude/settings.json, .gitignore and CLAUDE.md"
+tags:
+  - tv
+  - tizen
+  - git
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-22T18:54:30Z
+updated-at: 2026-12-22T18:54:30.001Z
+updated-by: Kinan
+---
+
+## Steps (from Kanzo iptvnator#211)
+
+- `git checkout -b feat/tv-tizen-4-support`
+- `git add -A` (everything, including `.claude/settings.json`, `.gitignore`, `CLAUDE.md`), then commit `feat(tv): support Samsung Tizen 4.0 (Chromium 56)`
+- `git checkout -b feat/tv-scale-remote-nav`
+- Save the plan to `.plans/2026-11-14-tv-tizen4-scale-nav.md`
