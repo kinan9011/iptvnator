@@ -19,13 +19,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:41:59Z
+updated-at: 2026-12-22T22:01:06Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T21:41:59Z
-outcome-what: "Round 1: committed Tizen 4.0 (Chromium 56) support (753fd0a4c, 8647810ee) and pushed it. Round 2: fixed all 6 bug hunt findings in 6d6bf51ad (not pushed): list measurement without grid or :focus-within; no Element.scrollTo; shims for scrollIntoView options, focus preventScroll and :focus-within; no-grid layout fallbacks matching the grid; abort ends body reads. Added build-check bans, regression tests, docs and .changes/tv-tizen-4.md."
-outcome-why: "The Tizen 4 work is the base for JA5EC1 and the three phases; in real Chromium 56 lists did not window or page, settings reported false save errors, and focus, layout and timeouts misbehaved, while every existing check passed."
-outcome-resolves: "DoD 1-2 as in round 1 (the pushed branch does not yet hold 6d6bf51ad). DoD 3-8: see proofs; each reproduced before and verified after in Chromium 56.0.2924 against the mock servers. TV test/lint/typecheck/verify-build pass uncached; tv-e2e 295 passed, 1 skipped, 1 failed (tmdb-person.e2e.ts:545, fails the same on 8647810ee). Checked: error paths (abort before headers, after headers, after body; failed reads remove listeners), unusual input (short and empty lists, nested and fixed scrollers, several widths), concurrency (parallel fetches keep their own listeners); permissions: no new trust of outside data. Not checked: real Tizen 4 TV, video playback, Stalker/M3U in Chromium 56."
+outcome-what: "Round 1: committed Tizen 4.0 (Chromium 56) support (753fd0a4c, 8647810ee) and pushed it. Round 2: fixed all 6 findings of the first bug hunt in 6d6bf51ad. Round 3: 3a2d0e777 fixes the row gap on Chromium 57-65 (Tizen 5.0), where only gridRowGap exists. 6d6bf51ad and 3a2d0e777 are not pushed."
+outcome-why: "The Tizen 4 work is the base for JA5EC1 and the three phases. Real Chromium 56 broke lists, settings saves, focus, layout and timeouts; lowering required_version also let in Tizen 5.0, where poster and station rows were measured without their gap."
+outcome-resolves: "DoD 1-2 as in round 1 (the pushed branch does not hold rounds 2 and 3). DoD 3-8: see proofs. Round 3, run in Chromium 63.0.3239 and 56.0.2924: measured row step equals card pitch for posters (63: 462.7/462, was 423; 56: 463/463) and stations (140/140); the six round 2 behaviours pass in both; layout differs from modern by text line height only. Regression test libs/tv/testing/virtual-collection.test.ts covers 56, 57-65 and 66+ (57-65 failed before the fix). On 3a2d0e777: TV test/lint/typecheck/verify-build uncached 15/15, agents:validate and release:notes:validate pass, tv-e2e 295 passed, 1 skipped, 1 failed (tmdb-person.e2e.ts:545, fails the same on 8647810ee). Not checked: a real Tizen 4 or 5 TV, video playback, Stalker/M3U in old Chromium, Chromium 57-62. The pre-existing scroll-after-Back finding is not touched."
 question: ""
 round: 2
 back-from: human
