@@ -19,7 +19,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:32Z
-updated-at: 2026-12-22T20:47:45Z
+updated-at: 2026-12-22T20:47:47Z
 updated-by: Kinan
 ---
 
@@ -58,3 +58,4 @@ Checks: `pnpm nx test tv`, tv-tests lint and typecheck, `node apps/tv/verify-bui
 ## Progress
 
 - **2026-12-22 20:15 · Kinan** — decision (Kinan 2026-12-22): work item 6 shrinks to Stalker category caching (stalker.ts). Xtream is dropped: upstream already caches the sorted list in xtream-order.ts and requests categories with every page on purpose, so labels stay current. The deferred improvements get no tickets now: Kinan tests on the Tizen 4 TV after this phase, and only what is still slow becomes a ticket. Line numbers in the ticket are from 2026-11-14, before the upstream redesign: search again.
+- **2026-12-22 20:47 · Kinan** — decision (Kinan 2026-12-22): work items 2 and 3 (scroll/focus options, column count without grid) are done in REJMQP, because its bug hunt found them as defects on Chromium 56. Do not build them again here.
