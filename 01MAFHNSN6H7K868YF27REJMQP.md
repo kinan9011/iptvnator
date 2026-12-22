@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T20:45:05Z
+updated-at: 2026-12-22T20:45:07Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:36:32Z
@@ -42,6 +42,7 @@ outcome-resolves: "DoD 1: origin/feat/tv-tizen-4-support is at 8647810ee, same a
 - **2026-12-22 20:15 · Kinan** — decision (Kinan 2026-12-22): Work lands on the fork's master first; single pieces may go to 4gray/iptvnator later. Do not rewrite the pushed commit: when an upstream PR is made, a clean branch leaves out .claude/settings.json, .gitignore and the CLAUDE.md section. The lost plan file is not restored: every ticket gets a fresh plan in pre-process. No shared branch feat/tv-scale-remote-nav: every ticket gets its own branch.
 - **2026-12-22 20:36 · Kinan** — teamlead 2026-12-22: this ticket's branch is feat/tv-tizen-4-support (its name has no handle), checked out in the main directory /home/rukawa/projects/iptvnator, HEAD 8647810ee. Work there; no new worktree or branch. The code is already committed and pushed; what is left is the lanes: outcome, bug hunt on the head commit, review.
 - **2026-12-22 20:45 · Kinan** — bughunt: change: blocker: libs/tv/ui/src/virtual-collection.tsx:87 and :97 - class: DOM/CSSOM features newer than Chromium 56 inside the list measurement; :not(:focus-within) in querySelector throws SyntaxError (needs 60), and behind it getComputedStyle().gridTemplateColumns is undefined so .split throws (needs 57). measure() dies on every frame, in every grid and channel list; the window and paging then only move through arrow-key handlers. Examples: Movies with a large source stays at data-loaded=60 however far main is scrolled; go down to item 84, open it, press Back, scroll to top: first rendered card is index 60 at y=4556, everything above is blank. Fixing only :87 exposes :97; without grid the legacy flex layout has no gridTemplateColumns, rowGap or gridAutoRows to read, so columns and gap need another source. verify-build passes because it scans neither. change because this ticket lets this engine in (tizen/config.xml:12, vite.config.ts:74); the called lines themselves are older. ran: dist/apps/tv bundle in Chromium 56.0.2924 (snapshot 433062) at 1920x1080 against the repo's mock servers
+- **2026-12-22 20:45 · Kinan** — bughunt: change: blocker: libs/tv/feature/src/catalog-order.tsx:30, also favorites.tsx:37 and :103 - class: Element.scrollTo, which needs Chromium 61, is undefined on Chromium 56 and throws TypeError after the state was already saved. Examples: change 'Sort by' to Title: the order is saved and applied, but the page shows 'Sort order was not saved. Free TV storage and retry.'; change the Favorites source filter: 'Favorite filter was not saved', and focus restore is skipped; switch the Favorites type tab: uncaught TypeError, scroll position not reset. build-check.mjs does not scan for it. change because this ticket lets this engine in (tizen/config.xml:12, vite.config.ts:74); the called lines themselves are older. ran: dist/apps/tv bundle in Chromium 56.0.2924 (snapshot 433062) at 1920x1080 against the repo's mock servers
 
 ## Definition of Done
 
