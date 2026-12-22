@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T20:15:21Z
+updated-at: 2026-12-22T20:15:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3097820
 claimed-at: 2026-12-22T19:01:52Z
@@ -36,6 +36,7 @@ claimed-at: 2026-12-22T19:01:52Z
 
 - **2026-12-22 19:04 · Kinan** — 2026-12-22: master synced to 4gray cb9293dd8 and pushed; branch rebased, TV test/lint/typecheck/verify-build pass on Node 24. Branch NOT pushed: agents:validate fails because the jaira block makes AGENTS.md (338 lines, max 200) and CLAUDE.md (195, max 30) too long. Local tag backup/tizen4-pre-sync holds the pre-rebase commit.
 - **2026-12-22 19:06 · Kinan** — 2026-12-22: feat/tv-tizen-4-support pushed. jaira block left out of the commit (agents:validate line limits); it stays as an uncommitted edit in AGENTS.md and CLAUDE.md.
+- **2026-12-22 20:15 · Kinan** — decision (Kinan 2026-12-22): Work lands on the fork's master first; single pieces may go to 4gray/iptvnator later. Do not rewrite the pushed commit: when an upstream PR is made, a clean branch leaves out .claude/settings.json, .gitignore and the CLAUDE.md section. The lost plan file is not restored: every ticket gets a fresh plan in pre-process. No shared branch feat/tv-scale-remote-nav: every ticket gets its own branch.
 
 ## Definition of Done
 
