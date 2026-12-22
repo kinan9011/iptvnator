@@ -21,7 +21,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:34Z
-updated-at: 2026-12-22T20:15:39Z
+updated-at: 2026-12-22T20:15:41Z
 updated-by: Kinan
 ---
 
@@ -50,3 +50,7 @@ E2E: at 1920 and 1280, 130% scales the sidebar about 1.3×, the player size stay
 - [ ] uiScale (default 1) is stored, clamped to [1, 1.15, 1.3, 1.5] and selectable in Appearance settings
 - [ ] A build step converts px values to calc(Npx * var(--tv-scale, 1)); the CSS source files are not rewritten (decision Kinan 2026-12-22)
 - [ ] The player keeps its size at every scale, and the preview frame lines up with its placeholder (E2E at 1920 and 1280)
+
+## Progress
+
+- **2026-12-22 20:15 · Kinan** — decision (Kinan 2026-12-22): convert px at build time instead of the one-off codemod in work item 3, because rewriting about 500 values would conflict on every upstream sync. The skip rules stay: @media lines, values up to 2px, player blocks. The Chromium 56 fallbacks in legacy-layout.css must scale too. Work item 4 (JS pixel constants) stays.
