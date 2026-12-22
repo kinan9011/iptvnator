@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:19:39Z
+updated-at: 2026-12-22T21:29:47Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:48:17Z
@@ -82,7 +82,8 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
   proof: commits 753fd0a4c and 8647810ee, HEAD equals origin/feat/tv-tizen-4-support
 - [x] The jaira block is in the untracked CLAUDE.local.md; AGENTS.md and CLAUDE.md have no uncommitted change (decision Kinan 2026-12-22)
   proof: git status clean; block in CLAUDE.local.md, excluded in .git/info/exclude
-- [ ] Lists and grids measure without error on Chromium 56: no :not(:focus-within) selector, and columns and gap are correct without CSS grid; a large Movies list pages while scrolling and shows no blank area after Back (hunt finding 1, decision Kinan 2026-12-22)
+- [x] Lists and grids measure without error on Chromium 56: no :not(:focus-within) selector, and columns and gap are correct without CSS grid; a large Movies list pages while scrolling and shows no blank area after Back (hunt finding 1, decision Kinan 2026-12-22)
+  proof: 6d6bf51ad libs/tv/ui/src/virtual-collection.tsx measure(); test libs/tv/testing/virtual-collection.test.ts (failed on 8647810ee with the SyntaxError). RUN in Chromium 56.0.2924 at 1920x1080: Movies loads 540 while scrolling (was 60), after Back from item 84 and scrollTop=0 the first card is index 0, no errors
 - [ ] Changing the sort order, the Favorites source filter and the Favorites type tab works on Chromium 56 without Element.scrollTo: no false 'not saved' message, focus restored, scroll reset (hunt finding 2, decision Kinan 2026-12-22)
 - [ ] scrollIntoView with block nearest and focus with preventScroll behave correctly on Chromium 56, with tests (hunt finding 3, from ZPCHYF, decision Kinan 2026-12-22)
 - [ ] Every :focus-within style has a working fallback on Chromium 56: side rail labels show on remote focus, focused checkbox rows are highlighted, unfocused cards are dimmed (hunt finding 4, decision Kinan 2026-12-22)
