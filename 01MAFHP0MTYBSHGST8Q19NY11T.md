@@ -20,7 +20,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:37Z
-updated-at: 2026-12-22T20:15:16Z
+updated-at: 2026-12-22T20:15:43Z
 updated-by: Kinan
 ---
 
@@ -47,3 +47,11 @@ updated-by: Kinan
    - Document the mapping in About and in `docs/development/tv-tizen-validation.md:37`.
 
 Also: update `docs/architecture/tv-application.md` and add the release note `.changes/tv-scale-remote-nav.md`.
+
+## Definition of Done
+
+- [ ] No focus ring: upstream's light focus plate stays, and is checked on Tizen 4 and at 150% UI scale (decision Kinan 2026-12-22)
+- [ ] Sidebar and horizontal rows wrap both ways; settings list and picker wrap only from last to first, so Up on the first item still reaches phone setup and the search field (decision Kinan 2026-12-22)
+- [ ] Left into the sidebar focuses the current page; lost focus falls back to main or the open modal
+- [ ] Colour keys open Search, Favorites, Guide (Live if the EPG is off) and Settings while browsing, and do nothing in fullscreen playback, text fields and dialogs (decision Kinan 2026-12-22)
+- [ ] Colour key mapping documented in the app and in tv-tizen-validation.md; tv-application.md updated and release note added
