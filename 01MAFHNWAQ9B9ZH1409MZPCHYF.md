@@ -15,11 +15,11 @@ tags:
   - tizen
   - performance
 blocked-by:
-  - 01MAFHNSN6H7K868YF27REJMQP
+  - 01MAFJ8EEHNBX528KP3RJA5EC1
 related: []
 commits: []
 created-at: 2026-12-22T18:54:32Z
-updated-at: 2026-12-22T20:15:12Z
+updated-at: 2026-12-22T20:15:32Z
 updated-by: Kinan
 ---
 
