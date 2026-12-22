@@ -19,10 +19,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T20:47:54.001Z
+updated-at: 2026-12-22T20:48:17Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
-claimed-at: 2026-12-22T20:36:32Z
+claimed-at: 2026-12-22T20:48:17Z
 outcome-what: Committed the Samsung Tizen 4.0 (Chromium 56) support as 753fd0a4c (21 files) plus 8647810ee (build floor in apps/tv/PRODUCT.md) on feat/tv-tizen-4-support and pushed it to origin. The jaira block moved to the untracked CLAUDE.local.md.
 outcome-why: "The Tizen 4 work sat uncommitted on master, and JA5EC1 and the three phases build on it."
 outcome-resolves: "DoD 1: origin/feat/tv-tizen-4-support is at 8647810ee, same as local HEAD, and 753fd0a4c includes .claude/settings.json, .gitignore and CLAUDE.md. DoD 2: working tree clean, no jaira text in AGENTS.md or CLAUDE.md, CLAUDE.local.md excluded via .git/info/exclude. Checked on HEAD with Node 24.22.1: tv test, lint, typecheck, verify-build pass (no cache); agents:validate passes. This lane changed no code, so it did not audit concurrency, error paths, unusual input or permissions; that is left to the bug hunt. Not tested on a Tizen 4 TV or a Chromium 56 browser."
