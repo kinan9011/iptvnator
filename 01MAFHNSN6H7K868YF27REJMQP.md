@@ -19,10 +19,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T20:36:23Z
+updated-at: 2026-12-22T20:36:32Z
 updated-by: Kinan
-claimed-by: ""
-claimed-at: ""
+claimed-by: "DZQ75T-449023"
+claimed-at: 2026-12-22T20:36:32Z
 ---
 
 ## Steps (from Kanzo iptvnator#211)
