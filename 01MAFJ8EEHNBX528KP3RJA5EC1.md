@@ -19,7 +19,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T19:04:41Z
-updated-at: 2026-12-22T20:15:26Z
+updated-at: 2026-12-22T20:15:28Z
 updated-by: Kinan
 ---
 
@@ -28,6 +28,8 @@ updated-by: Kinan
 ## Definition of Done
 
 - [ ] Each redesigned screen verified on Chromium 56 or a Tizen 4 TV
+- [ ] Every 'display: grid' rule in apps/tv/src has a working fallback in legacy-layout.css, including the three-column Live screen
+- [ ] A short checklist per screen (Live, Home, side menu, settings, guide, About, Up next) is on the ticket for the check on the Tizen 4 TV (decision Kinan 2026-12-22)
 
 ## Options
 
