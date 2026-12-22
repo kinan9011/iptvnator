@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T21:29:58Z
+updated-at: 2026-12-22T21:30:00Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:48:17Z
@@ -42,7 +42,7 @@ back-count: 1
 - [x] Make legacy-layout.css match every grid and display:contents rule
 - [x] Abort/timeout ends the body read in the fetch shim
 - [x] Static checks in build-check.mjs, regression tests, docs and .changes note
-- [~] Verify in Chromium 56, run all checks, commit
+- [x] Verify in Chromium 56, run all checks, commit
 
 - `git checkout -b feat/tv-tizen-4-support`
 - `git add -A` (everything, including `.claude/settings.json`, `.gitignore`, `CLAUDE.md`), then commit `feat(tv): support Samsung Tizen 4.0 (Chromium 56)`
