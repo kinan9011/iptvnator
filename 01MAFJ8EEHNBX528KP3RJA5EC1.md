@@ -1,0 +1,41 @@
+---
+id: 01MAFJ8EEHNBX528KP3RJA5EC1
+title: Recheck Tizen 4 layout fallbacks against redesigned TV screens
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "Live, Home, menu and settings lay out correctly without CSS grid or flex gap"
+context: |-
+  apps/tv/src/legacy-layout.css was written for the old TV screens.
+  Upstream redesigned Live, Home, the side menu and settings (synced 2026-12-22).
+  Chromium 56 has no CSS grid and no flex gap, so those screens are probably broken on Tizen 4. No automated check detects it.
+definition-of-done: Each redesigned screen verified on Chromium 56 or a Tizen 4 TV
+tags:
+  - tv
+  - tizen
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-22T19:04:41Z
+updated-at: 2026-12-22T19:04:41.001Z
+updated-by: Kinan
+---
+
+# Recheck Tizen 4 layout fallbacks against redesigned TV screens
+
+## Definition of Done
+
+- [ ] Each redesigned screen verified on Chromium 56 or a Tizen 4 TV
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
