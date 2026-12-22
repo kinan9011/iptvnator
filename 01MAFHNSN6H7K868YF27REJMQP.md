@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T20:45:21Z
+updated-at: 2026-12-22T20:45:46Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T20:36:32Z
@@ -49,6 +49,14 @@ outcome-resolves: "DoD 1: origin/feat/tv-tizen-4-support is at 8647810ee, same a
 - **2026-12-22 20:45 · Kinan** — bughunt: change: apps/tv/src/legacy-polyfills.ts:92-103 - class: abort or timeout after the response headers have arrived; the fetch shim removes its abort listener once headers resolve, so a stalled body never settles. The comment admits a body read is not interrupted, but the effect is that the timeout in libs/tv/data-access/src/transport.ts:35 and the reads in direct-transport.ts:35 and direct-probe.ts:49 no longer end the wait. Example: server sends headers plus half a JSON body and stops; abort at 1.5s; response.json() is still pending 6.5s after the abort with signal.aborted=true. ran: that request against a local stalling server in Chromium 56 with the shim loaded; the effect on the app's callers is read, not run
 - **2026-12-22 20:45 · Kinan** — hunt report: 6 findings, all change, 2 of them blockers, all as notes on REJMQP; 0 pre-existing | 22 files read (first hunt): code, config, CSS and tests whole, the docs, PRODUCT.md, READMEs, CLAUDE.md and .gitignore as their diff only; also followed the callers in libs/tv/ui, libs/tv/feature and libs/tv/data-access | not checked: a real Tizen 4 TV, video playback, Stalker and M3U sources, series episodes, phone setup, 1280px and 900px widths; desktop Chromium 56 stands in for the TV engine. Frame slip: the hunter saw the full ticket text once, before reading the hunt rules, and did not use it for the findings
 - **2026-12-22 20:45 · Kinan** — bughunt: done at 8647810ee - 6 findings (6 change, 0 pre-existing) in 22 modules, first hunt; concurrency, error paths, input, permissions checked; files: .claude/settings.json .gitignore CLAUDE.md apps/tv/PRODUCT.md apps/tv/README.md apps/tv/build-check.mjs apps/tv/legacy-compat.test.mjs apps/tv/src/build-info.d.ts apps/tv/src/legacy-layout.css apps/tv/src/legacy-polyfills.ts apps/tv/src/legacy-regexp.ts apps/tv/src/main.tsx apps/tv/tizen-package.mjs apps/tv/tizen-package.test.mjs apps/tv/tizen/README.md apps/tv/tizen/config.xml apps/tv/unicode-classes.ts apps/tv/verify-build.mjs apps/tv/vite.config.ts docs/architecture/tv-application.md docs/development/tv-development.md libs/tv/data-access/src/transport.ts
+- **2026-12-22 20:45 · Kinan** — Question for Kinan: where do the 6 bug hunt findings of 2026-12-22 get fixed?
+Why it is open: this ticket only promised 'committed and pushed, ready as the base'. That is met. But the hunt found 6 defects on Chromium 56, 2 of them blockers, and later tickets already own part of them.
+Already owned: column count in virtual-collection.tsx:97 (ZPCHYF DoD 3), scrollIntoView and focus options (ZPCHYF DoD 2), layout fallbacks in legacy-layout.css (JA5EC1).
+Owned by nobody: ':not(:focus-within)' in virtual-collection.tsx:87, Element.scrollTo in catalog-order.tsx and favorites.tsx, CSS :focus-within rules, fetch abort during the body read in legacy-polyfills.ts.
+1. (Recommended) Fix both blockers and the unowned findings here, including the column count that moves over from ZPCHYF. Scroll/focus options stay in ZPCHYF, layout stays in JA5EC1. The base then works; one more round on this ticket.
+2. Fix all 6 here. ZPCHYF and JA5EC1 shrink; this ticket grows well past 'commit the work'.
+3. Fix nothing here. Accept the branch as it is and add the unowned findings to ZPCHYF and JA5EC1. Fastest, but the base has broken lists on Tizen 4 until then.
+Next step after the answer: options 1 and 2 go back to in-progress, then a new hunt, then review. Option 3 goes to review.
 
 ## Definition of Done
 
