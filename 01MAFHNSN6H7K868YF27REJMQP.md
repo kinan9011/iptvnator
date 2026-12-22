@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T22:30:28Z
+updated-at: 2026-12-22T22:30:32Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T22:05:33Z
@@ -124,6 +124,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-22 22:30 · Kinan** — review checks at 3a2d0e777 (Node 24): tv test, lint, typecheck, verify-build pass; agents:validate and release:notes:validate pass; tv-e2e 294 passed, 1 skipped, 2 failed. tmdb-person.e2e.ts:545 fails the same on cb9293dd8 (exported copy). home-feature.e2e.ts:716 failed once under load, then passed 5 of 5 alone. Chromium 56.0.2924 and 160 run against the built bundle. /tmp was full during the run (14 GB from several sessions); nothing of other sessions was deleted.
 - **2026-12-22 22:30 · Kinan** — review: done at 3a2d0e777
 - **2026-12-22 22:30 · Kinan** — review: fix-now: (1) legacy-layout.css:99-108 delete the three doubled flex gap margins; (2) legacy-layout.css:157 add .diagnostics-facts > :nth-child(5n) to the margin-right 0 rule for 900px
+- **2026-12-22 22:30 · Kinan** — review: DoD 1 - origin/feat/tv-tizen-4-support is at 8647810ee and misses 6d6bf51ad and 3a2d0e777; push together with the fix-now commit and renew the DoD 1 proof
 
 ## Definition of Done
 
