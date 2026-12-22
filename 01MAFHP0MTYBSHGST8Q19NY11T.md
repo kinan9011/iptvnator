@@ -9,7 +9,7 @@ goal: "The TV app is easy to drive with a remote: wraparound lists, smart sideba
 context: |-
   Remote navigation in the TV app: focus is hard to see, lists do not wrap, lost focus falls back to Home, colour keys do nothing.
   Copied from Kanzo iptvnator#214 (created 2026-11-14). Plan file linked from Kanzo #211 (/home/kinan/.claude/plans/the-app-now-works-cozy-cherny.md) is not on this machine as of 2026-12-22; this ticket holds the full task text.
-definition-of-done: "Focus ring scales with the UI, and aria-pressed looks different from focus"
+definition-of-done: "All checklist items are met; there is no focus ring"
 tags:
   - tv
   - tizen
@@ -20,10 +20,10 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:37Z
-updated-at: 2026-12-22T20:16:09Z
+updated-at: 2026-12-22T20:16:14Z
 updated-by: Kinan
 definition_of_done: ""
-dod: All checklist items are met; there is no focus ring
+dod: ""
 ---
 
 ## Work (from Kanzo iptvnator#214)
