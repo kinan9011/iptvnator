@@ -20,7 +20,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-22T18:54:37Z
-updated-at: 2026-12-22T20:15:43Z
+updated-at: 2026-12-22T20:15:45Z
 updated-by: Kinan
 ---
 
@@ -55,3 +55,7 @@ Also: update `docs/architecture/tv-application.md` and add the release note `.ch
 - [ ] Left into the sidebar focuses the current page; lost focus falls back to main or the open modal
 - [ ] Colour keys open Search, Favorites, Guide (Live if the EPG is off) and Settings while browsing, and do nothing in fullscreen playback, text fields and dialogs (decision Kinan 2026-12-22)
 - [ ] Colour key mapping documented in the app and in tv-tizen-validation.md; tv-application.md updated and release note added
+
+## Progress
+
+- **2026-12-22 20:15 · Kinan** — decision (Kinan 2026-12-22): work item 1 (focus ring) is dropped. Upstream has one focus style without rings, apps/tv/src/focus.css: light plate for focus, tonal fill for selected. Catalog grids still do not wrap. Settings now has a page 'Your remote': the colour key mapping probably belongs there rather than in About.
