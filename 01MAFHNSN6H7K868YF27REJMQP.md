@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-23T00:14:56Z
+updated-at: 2026-12-23T00:14:59Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-23T00:06:33Z
@@ -50,16 +50,18 @@ review-verdict: "accept: all 8 definition-of-done items hold at fd827a9e0, the e
 review-round: 3
 review-check: |-
   1. Open a terminal and run: cd /home/rukawa/projects/iptvnator
-  2. Run: git fetch origin && git status -sb | head -1   You should see 'feat/tv-tizen-4-support...origin/feat/tv-tizen-4-support' WITHOUT 'ahead'. Today it says 'ahead 2'; that is the blocker.
-  3. Use Node 24, then run: pnpm nx run-many -t test,lint,typecheck,verify-build -p tv   It should end with '6 tasks: 6 succeeded'.
-  4. In a second terminal, same folder, run: XTREAM_MOCK_PORT=3211 TSX_TSCONFIG_PATH=tsconfig.base.json node --import tsx apps/xtream-mock-server/src/main.ts   Leave it running.
-  5. In the first terminal run: pnpm nx run tv:serve   Open http://127.0.0.1:4310 in Chrome.
-  6. Go to Sources, choose XTREAM. Name: test. Provider URL: http://127.0.0.1:3211. Username and password: large. Leave the backend address empty. Press Save and connect.
-  7. Open Movies and scroll down for a while. More posters keep loading. Scroll back to the top: the first poster is there, with no blank area.
-  8. Change 'Sort by' to Title. The list jumps to the top and no 'not saved' message appears.
-  9. Press the left arrow key until the side menu has focus. The menu names appear beside the icons.
-  10. Stop both terminals with Ctrl+C.
-  Steps 5-9 show that a normal browser still works. They do NOT prove Tizen 4: that needs a 2018 Samsung TV (ticket JA5EC1). In desktop Chromium 56 the reviewer ran Movies and Live scrolling at three sizes, 25 steps down, menu names, scrolling, and a stopped request; all passed.
+  2. Run: git fetch origin && git status -sb | head -1   You see 'feat/tv-tizen-4-support...origin/feat/tv-tizen-4-support' without the word 'ahead'.
+  3. Switch this terminal to Node 24: export PATH=$HOME/.npm/_npx/ef8b185be06dfeb4/node_modules/node/bin:$PATH   Then run: node -v   It prints v24.
+  4. Run: pnpm nx run-many -t test,lint,typecheck,verify-build -p tv   It ends with '6 tasks: 6 succeeded'.
+  5. Open a second terminal, repeat steps 1 and 3 there, then run: XTREAM_MOCK_PORT=3211 TSX_TSCONFIG_PATH=tsconfig.base.json node --import tsx apps/xtream-mock-server/src/main.ts   It prints 'Listening on http://127.0.0.1:3211'. Leave it running.
+  6. In the first terminal run: pnpm nx run tv:serve   Open http://127.0.0.1:4310 in Chrome.
+  7. Click Sources, then XTREAM. Name: test. Provider URL: http://127.0.0.1:3211. Username: large. Password: large. Leave the backend address empty. Press 'Save and connect'. The home page fills with titles.
+  8. Open Movies and scroll down for a while. More posters keep loading. Scroll back to the top: the first poster is there and nothing is blank.
+  9. Change 'Sort by' to Title. The list jumps to the top and no 'not saved' message appears.
+  10. Open one movie, press 'Add to favorites', go back, open Favorites and change the source filter to 'Current'. The movie stays listed and no 'not saved' message appears.
+  11. Press the left arrow key until the side menu has focus. The menu names appear beside the icons.
+  12. Stop both terminals with Ctrl+C.
+  Steps 7-11 show that a normal browser still works. They do NOT prove Tizen 4: that needs a 2018 Samsung TV (ticket JA5EC1). The reviewer ran the same screens in desktop Chromium 56 and 63 at three widths; both gave the same positions, with no errors.
 review-verdict-gaps: |-
   note: edge: apps/tv/src/theme.css:790 and focus.css:33 - '::placeholder' needs Chromium 57, so hint text in input fields keeps the browser's default colour on Tizen 4; cosmetic, read in the code and not measured. Fix: add '::-webkit-input-placeholder' twins as separate rules
   note: limit: not checked on a real Tizen 4 or 5 TV, and no video playback, Stalker or M3U source in the old engines; desktop Chromium 56 and 63 stood in. The device check belongs to JA5EC1
