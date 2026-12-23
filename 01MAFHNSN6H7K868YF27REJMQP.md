@@ -19,10 +19,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-23T00:00:42Z
+updated-at: 2026-12-23T00:01:03Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
-claimed-at: 2026-12-22T23:38:51Z
+claimed-at: 2026-12-23T00:01:03Z
 outcome-what: "Round 1: committed Tizen 4.0 (Chromium 56) support (753fd0a4c, 8647810ee). Round 2: fixed the 6 findings of the first bug hunt (6d6bf51ad). Round 3: row gap on Chromium 57-65 (3a2d0e777). Round 4: removed doubled fallback margins and the narrow-width diagnostics margin in legacy-layout.css, build-check now refuses a selector whose :focus-within sits only inside :not(), docs say ES2017 (5fb23df4d); made the unused-export and function-size gates pass (a11d80f90, fd827a9e0). All pushed to origin."
 outcome-why: "The Tizen 4 work is the base for JA5EC1 and the three phases. Real Chromium 56 broke lists, settings saves, focus, layout and timeouts; lowering required_version also let in Tizen 5.0, which has grid-only row gaps; review found the fixes unpushed and two layout edges."
 outcome-resolves: "DoD 1: pushed, head fd827a9e0. DoD 3-8: see proofs. Gates on fd827a9e0: pr:check exit 0 (no patch coverage gaps), lint affected, typecheck:ci, agents:validate, release:notes:validate and the other validators exit 0, TV test/typecheck/lint/verify-build 15/15, tv-e2e 295 passed, 1 skipped, 1 failed (tmdb-person.e2e.ts:545, also fails on base cb9293dd8). Spacing checked in Chromium 56 against a current browser before the a11d80f90 refactor; rows and paging rechecked in 56 after it. Not checked: a real Tizen 4 or 5 TV, video playback, Stalker/M3U in old Chromium, Chromium 57-62, a Chromium 63 rerun after the refactor. The pre-existing scroll-after-Back finding is not touched."
