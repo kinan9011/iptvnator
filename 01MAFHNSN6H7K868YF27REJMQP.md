@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-23T00:06:35.001Z
+updated-at: 2026-12-23T00:14:52Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-23T00:06:33Z
@@ -32,9 +32,11 @@ back-from: review
 back-by: lane
 back-count: 1
 review-summary: |-
-  The TV app now also builds for Samsung Tizen 4.0 (2018, Chromium 56). Until now the package refused anything older than Tizen 5.5, and the code used browser features that engine does not have.
-  What shipped: (1) The build lowers the code to Chromium 56, and the build check rejects newer methods. (2) Small stand-ins fill missing browser features at start: cancelling a request, scrolling an item into view, focusing without scrolling, Unicode text patterns, time parts. Each one tests for its feature first and does nothing on newer TVs. (3) Every ':focus-within' style gets a copy that works through an attribute, so menu labels and focus highlights show on old sets. (4) legacy-layout.css rebuilds each grid layout without CSS grid. (5) Long lists measure columns and row height without CSS grid, so they load more while scrolling and leave no blank area. (6) If startup fails, the reason is shown instead of a black screen.
-  Also in the diff: .claude/settings.json hooks, a .gitignore line and CLAUDE.md, as the ticket asks.
+  Full review of the whole change at fd827a9e0 (123 lines changed since the last review, too many for a delta review).
+  The TV app now also builds for Samsung Tizen 4.0 (2018, browser engine Chromium 56). Before, the package refused anything older than Tizen 5.5, and the code used browser features that engine lacks.
+  What shipped: (1) The build lowers the code to Chromium 56, and the build check rejects newer methods. (2) Small stand-ins fill the missing features at start: cancelling a request (also while its body is still arriving), scrolling an item into view, focusing without scrolling, Unicode text patterns, date parts. Each tests for its own feature first and does nothing where the engine has it. (3) Every ':focus-within' style gets a copy driven by an attribute, so menu names and focus highlights show. (4) legacy-layout.css rebuilds the grid layouts with flex boxes and margins. (5) Lists read their columns and row spacing from whatever the engine offers. (6) A startup failure prints a message instead of a black screen.
+  Since the last review: the three doubled margins are gone, the diagnostics facts fill the width on narrow screens, the build check refuses a style that only negates ':focus-within', the list measuring moved into its own function with the same behaviour, and everything is pushed.
+  Also in the branch, as the ticket asks: .claude/settings.json, .gitignore and CLAUDE.md.
 review-gaps: |-
   blocker: DoD 1 - the pushed branch does not hold the Tizen 4 work: origin/feat/tv-tizen-4-support is at 8647810ee, while 6d6bf51ad and 3a2d0e777 (all fixes for DoD 3-8) exist only locally. The proof "HEAD equals origin" is no longer true. Fix: push after the fix-now commit and renew the proof
   note: edge: fix-now: apps/tv/src/legacy-layout.css:99-108 - the "flex gap fallback" block replaces a gap that no source rule has; theme.css:1506, 1535 and 1539 already set these margins, so they add up on Chromium 56 only. Measured 56 against current: backend status dot to text 24px instead of 12px, backend results 24px instead of 12px, phone pairing 32px instead of 28px. Fix: delete the three rules
