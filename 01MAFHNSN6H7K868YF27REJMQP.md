@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-22T23:38:51Z
+updated-at: 2026-12-23T00:00:38Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-22T23:38:51Z
@@ -130,7 +130,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 ## Definition of Done
 
 - [x] feat/tv-tizen-4-support is pushed and holds the Tizen 4 work, including .claude/settings.json, .gitignore and CLAUDE.md
-  proof: commits 753fd0a4c and 8647810ee, HEAD equals origin/feat/tv-tizen-4-support
+  proof: origin/feat/tv-tizen-4-support = HEAD = fd827a9e0 after git fetch (0 ahead, 0 behind); Tizen 4 work from 753fd0a4c and 8647810ee, fixes through fd827a9e0
 - [x] The jaira block is in the untracked CLAUDE.local.md; AGENTS.md and CLAUDE.md have no uncommitted change (decision Kinan 2026-12-22)
   proof: git status clean; block in CLAUDE.local.md, excluded in .git/info/exclude
 - [x] Lists and grids measure without error on Chromium 56: no :not(:focus-within) selector, and columns and gap are correct without CSS grid; a large Movies list pages while scrolling and shows no blank area after Back (hunt finding 1, decision Kinan 2026-12-22)
