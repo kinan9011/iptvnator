@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-23T00:14:54Z
+updated-at: 2026-12-23T00:14:56Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-23T00:06:33Z
@@ -46,8 +46,8 @@ review-gaps: |-
   note: limit: .claude/settings.json adds hooks that remind every Claude Code user of this repository to use graphify; the ticket asks for this file, but it would also go into a pull request to the upstream project
   note: elsewhere: apps/tv-e2e/src/tmdb-person.e2e.ts:545 fails the same way on cb9293dd8, before this ticket (earlier review) - new ticket
   note: elsewhere: libs/tv/ui/src/virtual-collection.tsx:75 - Back from an item deep in a poster list can leave the focused card above the screen; the hunt measured the same on cb9293dd8. Seen again here in Chromium 63: item 84 ends 85px above the top edge - new ticket
-review-verdict: "send-back: DoD 1 - the pushed branch is missing 6d6bf51ad and 3a2d0e777, so it lacks every Chromium 56 fix; the code itself has no blocker, two small spacing edges to close in the same round"
-review-round: 2
+review-verdict: "accept: all 8 definition-of-done items hold at fd827a9e0, the earlier blocker (unpushed commits) and both fix-now edges are closed, no new defect found; the app was rerun in real Chromium 56 and 63 after the last refactor"
+review-round: 3
 review-check: |-
   1. Open a terminal and run: cd /home/rukawa/projects/iptvnator
   2. Run: git fetch origin && git status -sb | head -1   You should see 'feat/tv-tizen-4-support...origin/feat/tv-tizen-4-support' WITHOUT 'ahead'. Today it says 'ahead 2'; that is the blocker.
@@ -61,15 +61,14 @@ review-check: |-
   10. Stop both terminals with Ctrl+C.
   Steps 5-9 show that a normal browser still works. They do NOT prove Tizen 4: that needs a 2018 Samsung TV (ticket JA5EC1). In desktop Chromium 56 the reviewer ran Movies and Live scrolling at three sizes, 25 steps down, menu names, scrolling, and a stopped request; all passed.
 review-verdict-gaps: |-
-  blocker: DoD 1 - the pushed branch does not hold the Tizen 4 work: origin/feat/tv-tizen-4-support is at 8647810ee, while 6d6bf51ad and 3a2d0e777 (all fixes for DoD 3-8) exist only locally. The proof "HEAD equals origin" is no longer true. Fix: push after the fix-now commit and renew the proof
-  note: edge: fix-now: apps/tv/src/legacy-layout.css:99-108 - the "flex gap fallback" block replaces a gap that no source rule has; theme.css:1506, 1535 and 1539 already set these margins, so they add up on Chromium 56 only. Measured 56 against current: backend status dot to text 24px instead of 12px, backend results 24px instead of 12px, phone pairing 32px instead of 28px. Fix: delete the three rules
-  note: edge: fix-now: apps/tv/src/legacy-layout.css:153 - at 900px and below every 5th diagnostics fact keeps the right margin of the 1400px block (:nth-child(5n) is more specific than > *); measured 768px instead of 800px. Fix: add .diagnostics-facts > :nth-child(5n) to the margin-right: 0 rule at line 157
-  note: edge: apps/tv/focus-within-css.ts:15 - a future rule that only negates, such as .card:not(:focus-within), would get a copy that always matches on newer TVs, because the attribute is never set there. No rule does this today (all 14 selectors also need a focused ancestor or element). Fix: let build-check.mjs refuse such a rule
-  note: limit: aborting a request on Chromium 56 ends the wait, not the network transfer itself; legacy-fetch.ts says so
-  note: limit: not checked on a real Tizen 4 or 5 TV, and no video playback; desktop Chromium 56 stood in. The device check belongs to JA5EC1
-  note: limit: docs/architecture/tv-application.md:70 still says ES2018 for the build check, which is now ES2017
-  note: elsewhere: apps/tv-e2e/src/tmdb-person.e2e.ts:545 fails the same way on cb9293dd8, before this ticket - new ticket
-  note: elsewhere: libs/tv/ui/src/virtual-collection.tsx:75 - Back from an item deep in a poster list leaves the focused card above the screen; found by the hunt, which measured the same on cb9293dd8; not repeated here - new ticket
+  note: edge: apps/tv/src/theme.css:790 and focus.css:33 - '::placeholder' needs Chromium 57, so hint text in input fields keeps the browser's default colour on Tizen 4; cosmetic, read in the code and not measured. Fix: add '::-webkit-input-placeholder' twins as separate rules
+  note: limit: not checked on a real Tizen 4 or 5 TV, and no video playback, Stalker or M3U source in the old engines; desktop Chromium 56 and 63 stood in. The device check belongs to JA5EC1
+  note: limit: the full pr:check and the tv-e2e run (295 passed, 1 skipped, 1 failed) are taken from the worker's report and were not repeated in this review
+  note: limit: programme guide, About and the Up next placeholder: only About was compared on its real screen here; the other two were checked by the worker as injected markup
+  note: limit: aborting a request on the old engines ends the wait, not the network transfer itself; legacy-fetch.ts says so
+  note: limit: .claude/settings.json adds hooks that remind every Claude Code user of this repository to use graphify; the ticket asks for this file, but it would also go into a pull request to the upstream project
+  note: elsewhere: apps/tv-e2e/src/tmdb-person.e2e.ts:545 fails the same way on cb9293dd8, before this ticket (earlier review) - new ticket
+  note: elsewhere: libs/tv/ui/src/virtual-collection.tsx:75 - Back from an item deep in a poster list can leave the focused card above the screen; the hunt measured the same on cb9293dd8. Seen again here in Chromium 63: item 84 ends 85px above the top edge - new ticket
 ---
 
 ## Steps (from Kanzo iptvnator#211)
