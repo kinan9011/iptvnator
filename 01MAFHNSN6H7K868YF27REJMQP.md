@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-23T00:15:01Z
+updated-at: 2026-12-23T00:15:03Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-23T00:06:33Z
@@ -132,6 +132,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-23 00:06 · Kinan** — hunt report: 0 findings, 0 of them change | read as a diff since 3a2d0e777: apps/tv/build-check.mjs, apps/tv/legacy-compat.test.mjs, apps/tv/src/legacy-layout.css, apps/tv/unicode-classes.ts, docs/architecture/tv-application.md, libs/tv/ui/src/virtual-collection.tsx; new to the list, only its changed entry read: tools/eslint/function-size-baseline.json; ran: tv:verify-build, 370 tv tests, tv typecheck, function-size gate (all exit 0), and a static page with the TV stylesheets in Chromium 56 at 1920/1280/800 px (rows and margins correct, no doubled spacing) | not checked: the running app end to end on Chromium 56 in this round, Chromium 57-65, and a real Tizen 4 TV
 - **2026-12-23 00:06 · Kinan** — bughunt: done at fd827a9e0 - 0 findings (0 change, 0 pre-existing) in 7 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: .changes/tv-tizen-4.md .claude/settings.json .gitignore CLAUDE.md apps/tv/PRODUCT.md apps/tv/README.md apps/tv/build-check.mjs apps/tv/focus-within-css.ts apps/tv/legacy-compat.test.mjs apps/tv/legacy-dom.test.mjs apps/tv/src/build-info.d.ts apps/tv/src/legacy-dom.ts apps/tv/src/legacy-fetch.ts apps/tv/src/legacy-layout.css apps/tv/src/legacy-polyfills.ts apps/tv/src/legacy-regexp.ts apps/tv/src/main.tsx apps/tv/tizen-package.mjs apps/tv/tizen-package.test.mjs apps/tv/tizen/README.md apps/tv/tizen/config.xml apps/tv/unicode-classes.ts apps/tv/verify-build.mjs apps/tv/vite.config.ts docs/architecture/tv-application.md docs/development/tv-development.md libs/tv/data-access/src/transport.ts libs/tv/feature/src/catalog-order.tsx libs/tv/feature/src/favorites.tsx libs/tv/testing/virtual-collection.test.ts libs/tv/ui/src/focus.ts libs/tv/ui/src/virtual-collection.tsx tools/eslint/function-size-baseline.json
 - **2026-12-23 00:15 · Kinan** — review checks at fd827a9e0 (Node 24): tv test, lint, typecheck, verify-build uncached 6/6; function-size, unused-code, agents:validate, release:notes:validate exit 0. The fresh bundle ran in real Chromium 56.0.2924 and 63.0.3239 against the mock server, after the a11d80f90 refactor: measured row step equals the real row pitch for Movies and search stations at 1920, 1280 and 900px; paging, return to index 0, 14x ArrowDown, sort, Favorites filter and tabs, Live, Settings, Diagnostics, About, rail names, body abort: same result in both, no page errors. Not repeated: pr:check and tv-e2e. Harness hint: Emulation.setDeviceMetricsOverride needs fitWindow in Chromium 56, or the size silently stays; the stretch image also needs the debian-security archive line.
+- **2026-12-23 00:15 · Kinan** — review: done at fd827a9e0
 
 ## Definition of Done
 
