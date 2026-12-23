@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-23T00:15:06Z
+updated-at: 2026-12-23T00:16:45Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-23T00:06:33Z
@@ -133,6 +133,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-23 00:06 · Kinan** — bughunt: done at fd827a9e0 - 0 findings (0 change, 0 pre-existing) in 7 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: .changes/tv-tizen-4.md .claude/settings.json .gitignore CLAUDE.md apps/tv/PRODUCT.md apps/tv/README.md apps/tv/build-check.mjs apps/tv/focus-within-css.ts apps/tv/legacy-compat.test.mjs apps/tv/legacy-dom.test.mjs apps/tv/src/build-info.d.ts apps/tv/src/legacy-dom.ts apps/tv/src/legacy-fetch.ts apps/tv/src/legacy-layout.css apps/tv/src/legacy-polyfills.ts apps/tv/src/legacy-regexp.ts apps/tv/src/main.tsx apps/tv/tizen-package.mjs apps/tv/tizen-package.test.mjs apps/tv/tizen/README.md apps/tv/tizen/config.xml apps/tv/unicode-classes.ts apps/tv/verify-build.mjs apps/tv/vite.config.ts docs/architecture/tv-application.md docs/development/tv-development.md libs/tv/data-access/src/transport.ts libs/tv/feature/src/catalog-order.tsx libs/tv/feature/src/favorites.tsx libs/tv/testing/virtual-collection.test.ts libs/tv/ui/src/focus.ts libs/tv/ui/src/virtual-collection.tsx tools/eslint/function-size-baseline.json
 - **2026-12-23 00:15 · Kinan** — review checks at fd827a9e0 (Node 24): tv test, lint, typecheck, verify-build uncached 6/6; function-size, unused-code, agents:validate, release:notes:validate exit 0. The fresh bundle ran in real Chromium 56.0.2924 and 63.0.3239 against the mock server, after the a11d80f90 refactor: measured row step equals the real row pitch for Movies and search stations at 1920, 1280 and 900px; paging, return to index 0, 14x ArrowDown, sort, Favorites filter and tabs, Live, Settings, Diagnostics, About, rail names, body abort: same result in both, no page errors. Not repeated: pr:check and tv-e2e. Harness hint: Emulation.setDeviceMetricsOverride needs fitWindow in Chromium 56, or the size silently stays; the stretch image also needs the debian-security archive line.
 - **2026-12-23 00:15 · Kinan** — review: done at fd827a9e0
+- **2026-12-23 00:16 · Kinan** — report: all 6 bug hunt findings, the row gap on Chromium 57-65 and the review's 2 spacing edges are fixed and pushed at fd827a9e0; last hunt 0 findings, second review accepted | signoff, context 170k of 1000k, cache warm 60 min after the last answer | open: a person does the 6 steps on https://claude.ai/artifact/9d65jerg9X9id1NiaC3bcC (desktop Chrome, does not prove Tizen 4; the TV check is JA5EC1)
 
 ## Definition of Done
 
