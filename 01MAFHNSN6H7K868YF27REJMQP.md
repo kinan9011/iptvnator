@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:54:30Z
-updated-at: 2026-12-23T00:01:03Z
+updated-at: 2026-12-23T00:06:23Z
 updated-by: Kinan
 claimed-by: "DZQ75T-449023"
 claimed-at: 2026-12-23T00:01:03Z
@@ -127,6 +127,7 @@ Next step after the answer: options 1 and 2 go back to in-progress, then a new h
 - **2026-12-22 22:30 · Kinan** — review: DoD 1 - origin/feat/tv-tizen-4-support is at 8647810ee and misses 6d6bf51ad and 3a2d0e777; push together with the fix-now commit and renew the DoD 1 proof
 - **2026-12-22 23:37 · Kinan** — teamlead 2026-12-23: the Chromium 56 copy moved from /tmp to /home/rukawa/.cache/rejmqp-cr56 (a link stays at scratchpad/cr56), because /tmp was full. For docker, mount the real path. /tmp ran down to 68 MB at 00:37 during pr:check: a failure with ENOSPC or a cut-off run in that window is not a code fault. Delete the folder once REJMQP is accepted and JA5EC1 no longer needs it.
 - **2026-12-23 00:00 · Kinan** — Running pr:check on this machine: (1) a TMPDIR outside /tmp breaks every fresh Nx graph with 'Failed to load native binding' (SWC rejects the cache root); set SWC_NATIVE_BINDING_CACHE to a 0700 directory in /tmp. (2) With /tmp nearly full, download-catchup-transfer.spec.ts fails (needs more than 1 GiB free in TMPDIR). (3) The sqlite3 first on PATH is the Android SDK build, which folds Cyrillic and fails title-token-glob.spec.ts; put a stock sqlite3 first. The green run used all three workarounds.
+- **2026-12-23 00:06 · Kinan** — hunt report: 0 findings, 0 of them change | read as a diff since 3a2d0e777: apps/tv/build-check.mjs, apps/tv/legacy-compat.test.mjs, apps/tv/src/legacy-layout.css, apps/tv/unicode-classes.ts, docs/architecture/tv-application.md, libs/tv/ui/src/virtual-collection.tsx; new to the list, only its changed entry read: tools/eslint/function-size-baseline.json; ran: tv:verify-build, 370 tv tests, tv typecheck, function-size gate (all exit 0), and a static page with the TV stylesheets in Chromium 56 at 1920/1280/800 px (rows and margins correct, no doubled spacing) | not checked: the running app end to end on Chromium 56 in this round, Chromium 57-65, and a real Tizen 4 TV
 
 ## Definition of Done
 
